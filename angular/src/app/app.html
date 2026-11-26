@@ -1,4 +1,7 @@
-<main class="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 lg:px-8">
+<main
+  id="baseline-application"
+  class="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 lg:px-8"
+>
   <div class="mx-auto max-w-3xl">
     <header class="mb-8">
       <p class="text-sm font-semibold tracking-wide text-teal-700 uppercase">Alderbrook Labs</p>
@@ -9,6 +12,14 @@
         Apply for a software engineering role at our fictional company. All information entered in
         this study remains in your browser.
       </p>
+      <nav aria-label="Demonstrations" class="mt-5">
+        <a
+          href="#incomplete-role-dropdown"
+          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+        >
+          Try demonstration 1: incomplete required role list
+        </a>
+      </nav>
     </header>
 
     @if (submissionStatus() === 'success') {
@@ -364,5 +375,7 @@
         </section>
       </form>
     }
+
+    <app-incomplete-required-dropdown />
   </div>
 </main>

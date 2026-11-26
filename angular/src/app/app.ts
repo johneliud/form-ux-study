@@ -7,6 +7,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { IncompleteRequiredDropdownComponent } from './demonstrations/incomplete-required-dropdown.component';
 import {
   AbstractControl,
   ControlValueAccessor,
@@ -118,7 +119,7 @@ interface ApplicationFormControls {
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, FileValueAccessor],
+  imports: [ReactiveFormsModule, FileValueAccessor, IncompleteRequiredDropdownComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
   host: {

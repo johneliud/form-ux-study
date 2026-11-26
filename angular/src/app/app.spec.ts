@@ -22,7 +22,8 @@ describe('App', () => {
 
   it('renders the baseline fields and specified options', () => {
     const element = fixture.nativeElement as HTMLElement;
-    const labels = Array.from(element.querySelectorAll('label')).map((label) =>
+    const baselineForm = element.querySelector('form')!;
+    const labels = Array.from(baselineForm.querySelectorAll('label')).map((label) =>
       label.textContent?.trim(),
     );
 
@@ -40,6 +41,20 @@ describe('App', () => {
     expect(element.querySelectorAll('#years-experience option')).toHaveLength(6);
     expect(element.querySelectorAll('#role option')).toHaveLength(10);
     expect(element.querySelector('#role option[value="Senior Frontend Engineer"]')).toBeTruthy();
+  });
+
+  it('keeps the baseline form accessible and links to the dropdown demonstration', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const baselineForm = element.querySelector('form')!;
+
+    expect(baselineForm.querySelectorAll('label')).toHaveLength(8);
+    expect(
+      baselineForm.querySelector('#role option[value="Senior Frontend Engineer"]'),
+    ).toBeTruthy();
+    expect(element.querySelector('a[href="#incomplete-role-dropdown"]')?.textContent).toContain(
+      'incomplete required role list',
+    );
+    expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
   });
 
   it('keeps a selected resume file in form state', () => {

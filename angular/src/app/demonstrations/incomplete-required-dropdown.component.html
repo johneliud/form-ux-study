@@ -1,0 +1,115 @@
+<section
+  id="incomplete-role-dropdown"
+  aria-labelledby="incomplete-role-dropdown-heading"
+  class="mt-12 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm sm:p-8"
+>
+  <div class="max-w-3xl">
+    <p class="text-sm font-semibold tracking-wide text-amber-800 uppercase">
+      Poor UX demonstration 1
+    </p>
+    <h2 id="incomplete-role-dropdown-heading" class="mt-2 text-2xl font-bold text-slate-950">
+      Required role list has no correct answer
+    </h2>
+    <p class="mt-3 leading-7 text-slate-700">
+      <strong class="font-semibold">UX issue:</strong> the available role list is outdated and omits
+      the role this applicant is applying for.
+    </p>
+    <p class="mt-2 leading-7 text-slate-700">
+      <strong class="font-semibold">Impact:</strong> Amara O'Brien-Nakamura is a Senior Frontend
+      Engineer, but that answer cannot be selected. Leaving the field blank blocks submission, while
+      choosing another role allows an inaccurate application to continue.
+    </p>
+    <a
+      href="#baseline-application"
+      class="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+    >
+      Return to the baseline form
+    </a>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <section aria-labelledby="candidate-context-heading" class="rounded-xl bg-slate-50 p-5">
+      <h3 id="candidate-context-heading" class="text-lg font-bold text-slate-950">
+        Candidate context
+      </h3>
+      <dl class="mt-4 grid gap-x-4 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
+        <dt class="font-semibold text-slate-700">Full name</dt>
+        <dd class="text-slate-900">Amara O'Brien-Nakamura</dd>
+        <dt class="font-semibold text-slate-700">Email</dt>
+        <dd class="text-slate-900">amara.obrien@example.test</dd>
+        <dt class="font-semibold text-slate-700">Phone</dt>
+        <dd class="text-slate-900">+44 7700 900123</dd>
+        <dt class="font-semibold text-slate-700">Location</dt>
+        <dd class="text-slate-900">Nairobi, Kenya</dd>
+        <dt class="font-semibold text-slate-700">Experience</dt>
+        <dd class="text-slate-900">7-9 years</dd>
+        <dt class="font-semibold text-slate-700">Target role</dt>
+        <dd class="font-semibold text-slate-950">Senior Frontend Engineer</dd>
+        <dt class="font-semibold text-slate-700">Resume</dt>
+        <dd class="text-slate-900">amara-obrien-nakamura-resume.pdf</dd>
+      </dl>
+      <div class="mt-5 border-t border-slate-200 pt-4">
+        <p class="text-sm font-semibold text-slate-700">Application statement</p>
+        <p class="mt-2 text-sm leading-6 text-slate-900">
+          I build accessible web interfaces with Angular and React, and I led the frontend rework
+          that turned our inconsistent design system into a documented one. I would like to bring
+          that experience to the frontend platform team at Alderbrook Labs.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="role-attempt-heading" class="rounded-xl border border-slate-200 p-5">
+      <h3 id="role-attempt-heading" class="text-lg font-bold text-slate-950">Role selection</h3>
+      <p class="mt-2 text-sm leading-6 text-slate-600">
+        Try the required field exactly as an applicant would.
+      </p>
+
+      <form #roleFormElement [formGroup]="roleForm" (ngSubmit)="attemptSubmission()" novalidate>
+        <div class="mt-5">
+          <label for="demonstration-role" class="block text-sm font-semibold text-slate-800">
+            Role (required)
+          </label>
+          <p id="demonstration-role-help" class="mt-1 text-sm text-slate-600">
+            Choose the role you are applying for.
+          </p>
+          <select
+            id="demonstration-role"
+            formControlName="role"
+            required
+            aria-describedby="demonstration-role-help demonstration-role-error"
+            [attr.aria-invalid]="roleControl.invalid && roleControl.touched ? 'true' : null"
+            (change)="handleRoleChange()"
+            class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+          >
+            <option value="" disabled>Select a role</option>
+            @for (option of outdatedRoleOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+          @if (roleControl.invalid && roleControl.touched) {
+            <p id="demonstration-role-error" class="mt-2 text-sm font-medium text-red-800">
+              Select the role.
+            </p>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="mt-6 w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 sm:w-auto"
+        >
+          Submit application
+        </button>
+      </form>
+
+      @if (submittedRole()) {
+        <p
+          role="status"
+          class="mt-5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950"
+        >
+          The form accepts “{{ submittedRole() }}” and would continue. The application is now
+          inaccurate because Senior Frontend Engineer was unavailable.
+        </p>
+      }
+    </section>
+  </div>
+</section>
