@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import IncompleteRequiredDropdown from './demonstrations/IncompleteRequiredDropdown'
+import RestrictiveNameValidation from './demonstrations/RestrictiveNameValidation'
 import './App.css'
 
 const MAX_RESUME_SIZE = 5 * 1024 * 1024
@@ -226,12 +227,18 @@ function App() {
             Apply for a software engineering role at our fictional company. All information entered
             in this study remains in your browser.
           </p>
-          <nav aria-label="Demonstrations" className="mt-5">
+          <nav aria-label="Demonstrations" className="mt-5 space-y-2">
             <a
               href="#incomplete-role-dropdown"
               className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
             >
               Try demonstration 1: incomplete required role list
+            </a>
+            <a
+              href="#restrictive-name-validation"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try demonstration 2: restrictive name validation
             </a>
           </nav>
         </header>
@@ -580,6 +587,7 @@ function App() {
         )}
 
         <IncompleteRequiredDropdown />
+        <RestrictiveNameValidation />
       </div>
     </main>
   )
