@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import IncompleteRequiredDropdown from './demonstrations/IncompleteRequiredDropdown'
 import './App.css'
 
 const MAX_RESUME_SIZE = 5 * 1024 * 1024
@@ -209,7 +210,10 @@ function App() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 lg:px-8">
+    <main
+      id="baseline-application"
+      className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 lg:px-8"
+    >
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
           <p className="text-sm font-semibold tracking-wide text-teal-700 uppercase">
@@ -222,6 +226,14 @@ function App() {
             Apply for a software engineering role at our fictional company. All information entered
             in this study remains in your browser.
           </p>
+          <nav aria-label="Demonstrations" className="mt-5">
+            <a
+              href="#incomplete-role-dropdown"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try demonstration 1: incomplete required role list
+            </a>
+          </nav>
         </header>
 
         {submissionStatus === 'success' ? (
@@ -566,6 +578,8 @@ function App() {
             </section>
           </form>
         )}
+
+        <IncompleteRequiredDropdown />
       </div>
     </main>
   )
