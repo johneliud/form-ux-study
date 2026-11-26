@@ -57,6 +57,18 @@ describe('App', () => {
     expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
   });
 
+  it('keeps the baseline and first demonstration while linking to name validation', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const baselineForm = element.querySelector('form')!;
+
+    expect(baselineForm.querySelectorAll('label')).toHaveLength(8);
+    expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
+    expect(element.querySelector('app-restrictive-name-validation')).toBeTruthy();
+    expect(element.querySelector('a[href="#restrictive-name-validation"]')?.textContent).toContain(
+      'restrictive name validation',
+    );
+  });
+
   it('keeps a selected resume file in form state', () => {
     const element = fixture.nativeElement as HTMLElement;
     const resumeInput = element.querySelector<HTMLInputElement>('#resume');

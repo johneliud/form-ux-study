@@ -7,7 +7,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { IncompleteRequiredDropdownComponent } from './demonstrations/incomplete-required-dropdown.component';
 import {
   AbstractControl,
   ControlValueAccessor,
@@ -19,6 +18,8 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
+import { IncompleteRequiredDropdownComponent } from './demonstrations/incomplete-required-dropdown.component';
+import { RestrictiveNameValidationComponent } from './demonstrations/restrictive-name-validation.component';
 
 const MAX_RESUME_SIZE = 5 * 1024 * 1024;
 
@@ -119,7 +120,12 @@ interface ApplicationFormControls {
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, FileValueAccessor, IncompleteRequiredDropdownComponent],
+  imports: [
+    ReactiveFormsModule,
+    FileValueAccessor,
+    IncompleteRequiredDropdownComponent,
+    RestrictiveNameValidationComponent,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
   host: {
