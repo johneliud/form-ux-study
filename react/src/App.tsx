@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import GenericSubmissionError from './demonstrations/GenericSubmissionError'
 import IncompleteRequiredDropdown from './demonstrations/IncompleteRequiredDropdown'
 import RestrictiveNameValidation from './demonstrations/RestrictiveNameValidation'
 import './App.css'
@@ -239,6 +240,12 @@ function App() {
               className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
             >
               Try demonstration 2: restrictive name validation
+            </a>
+            <a
+              href="#generic-submission-error"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try demonstration 3: generic submission error and lost input
             </a>
           </nav>
         </header>
@@ -588,6 +595,7 @@ function App() {
 
         <IncompleteRequiredDropdown />
         <RestrictiveNameValidation />
+        <GenericSubmissionError />
       </div>
     </main>
   )
