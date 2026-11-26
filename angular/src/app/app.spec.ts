@@ -69,6 +69,19 @@ describe('App', () => {
     );
   });
 
+  it('keeps the baseline and previous demonstrations while linking to submission errors', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const baselineForm = element.querySelector('form')!;
+
+    expect(baselineForm.querySelectorAll('label')).toHaveLength(8);
+    expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
+    expect(element.querySelector('app-restrictive-name-validation')).toBeTruthy();
+    expect(element.querySelector('app-generic-submission-error')).toBeTruthy();
+    expect(element.querySelector('a[href="#generic-submission-error"]')?.textContent).toContain(
+      'generic submission error and lost input',
+    );
+  });
+
   it('keeps a selected resume file in form state', () => {
     const element = fixture.nativeElement as HTMLElement;
     const resumeInput = element.querySelector<HTMLInputElement>('#resume');
@@ -89,7 +102,7 @@ describe('App', () => {
       ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     fixture.detectChanges();
 
-    expect(element.querySelectorAll('[id$="-error"]')).toHaveLength(8);
+    expect(element.querySelector('form')!.querySelectorAll('[id$="-error"]')).toHaveLength(8);
     expect(element.querySelector('#full-name-error')?.textContent).toContain(
       'Enter your full name',
     );

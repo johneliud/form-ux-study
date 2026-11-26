@@ -18,6 +18,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
+import { GenericSubmissionErrorComponent } from './demonstrations/generic-submission-error.component';
 import { IncompleteRequiredDropdownComponent } from './demonstrations/incomplete-required-dropdown.component';
 import { RestrictiveNameValidationComponent } from './demonstrations/restrictive-name-validation.component';
 
@@ -125,6 +126,7 @@ interface ApplicationFormControls {
     FileValueAccessor,
     IncompleteRequiredDropdownComponent,
     RestrictiveNameValidationComponent,
+    GenericSubmissionErrorComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
