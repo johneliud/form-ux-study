@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import AmbiguousSubmissionState from './demonstrations/AmbiguousSubmissionState'
 import GenericSubmissionError from './demonstrations/GenericSubmissionError'
 import IncompleteRequiredDropdown from './demonstrations/IncompleteRequiredDropdown'
+import KeyboardInaccessibleControl from './demonstrations/KeyboardInaccessibleControl'
 import RestrictiveNameValidation from './demonstrations/RestrictiveNameValidation'
 import './App.css'
 
@@ -253,6 +254,12 @@ function App() {
               className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
             >
               Try demonstration 4: ambiguous submission state
+            </a>
+            <a
+              href="#keyboard-inaccessible-control"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try demonstration 5: keyboard-inaccessible resume upload
             </a>
           </nav>
         </header>
@@ -604,6 +611,7 @@ function App() {
         <RestrictiveNameValidation />
         <GenericSubmissionError />
         <AmbiguousSubmissionState />
+        <KeyboardInaccessibleControl />
       </div>
     </main>
   )
