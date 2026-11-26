@@ -82,6 +82,20 @@ describe('App', () => {
     );
   });
 
+  it('keeps the baseline and previous demonstrations while linking to ambiguous submission state', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const baselineForm = element.querySelector('form')!;
+
+    expect(baselineForm.querySelectorAll('label')).toHaveLength(8);
+    expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
+    expect(element.querySelector('app-restrictive-name-validation')).toBeTruthy();
+    expect(element.querySelector('app-generic-submission-error')).toBeTruthy();
+    expect(element.querySelector('app-ambiguous-submission-state')).toBeTruthy();
+    expect(element.querySelector('a[href="#ambiguous-submission-state"]')?.textContent).toContain(
+      'ambiguous submission state',
+    );
+  });
+
   it('keeps a selected resume file in form state', () => {
     const element = fixture.nativeElement as HTMLElement;
     const resumeInput = element.querySelector<HTMLInputElement>('#resume');
