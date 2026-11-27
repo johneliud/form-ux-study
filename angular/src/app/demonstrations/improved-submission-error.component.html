@@ -1,0 +1,433 @@
+<section
+  id="improved-submission-error"
+  aria-labelledby="improved-submission-error-heading"
+  class="mt-12 rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm sm:p-8"
+>
+  <div class="max-w-3xl">
+    <p class="text-sm font-semibold tracking-wide text-emerald-800 uppercase">
+      Improved UX demonstration 3
+    </p>
+    <h2 id="improved-submission-error-heading" class="mt-2 text-2xl font-bold text-slate-950">
+      Submission fails without losing the application
+    </h2>
+    <p class="mt-3 leading-7 text-slate-700">
+      <strong class="font-semibold">What improves:</strong> the deterministic mock failure explains
+      that the application was not submitted, keeps every entered value, and offers a retry action.
+    </p>
+    <p class="mt-2 leading-7 text-slate-700">
+      <strong class="font-semibold">Impact:</strong> the applicant understands what happened and can
+      recover without reconstructing a long application.
+    </p>
+    <a
+      href="#generic-submission-error"
+      class="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+    >
+      Compare the poor submission error demonstration
+    </a>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <section aria-labelledby="improved-failure-sequence-heading" class="rounded-xl bg-slate-50 p-5">
+      <h3 id="improved-failure-sequence-heading" class="text-lg font-bold text-slate-950">
+        Reproducible failure
+      </h3>
+      <ol class="mt-4 space-y-3 text-sm leading-6 text-slate-700">
+        <li>
+          <strong class="font-semibold text-slate-900">1. Fill the form.</strong> Use the fictional
+          sample details and attach the dummy PDF resume.
+        </li>
+        <li>
+          <strong class="font-semibold text-slate-900">2. Submit.</strong> The local mock service
+          rejects every attempt after a short delay.
+        </li>
+        <li>
+          <strong class="font-semibold text-slate-900">3. Recover.</strong> The error explains that
+          nothing was submitted, and all entered values remain ready for retry.
+        </li>
+      </ol>
+      <p class="mt-4 text-sm leading-6 text-slate-700">
+        The mock outcome is fixed, so the same failure and preserved form can be captured
+        repeatedly.
+      </p>
+    </section>
+
+    <section aria-labelledby="improved-recovery-impact-heading" class="rounded-xl bg-slate-50 p-5">
+      <h3 id="improved-recovery-impact-heading" class="text-lg font-bold text-slate-950">
+        Why this helps
+      </h3>
+      <p class="mt-4 text-sm leading-6 text-slate-700">
+        The alert distinguishes a temporary submission failure from invalid form data, states that
+        the application was not submitted, and keeps the applicant’s work in place. Retrying reduces
+        frustration and recovery effort because the applicant does not need to enter the application
+        again.
+      </p>
+    </section>
+  </div>
+
+  <section
+    aria-labelledby="improved-application-heading"
+    class="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
+  >
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h3 id="improved-application-heading" class="text-lg font-bold text-slate-950">
+          Job application
+        </h3>
+        <p class="mt-2 text-sm text-slate-600">All fields in this section are required.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          (click)="fillSampleDetails()"
+          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+        >
+          Fill sample text details
+        </button>
+        <button
+          type="button"
+          (click)="resetDemonstration()"
+          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+        >
+          Reset demonstration
+        </button>
+      </div>
+    </div>
+
+    <form
+      #improvedFormElement
+      [formGroup]="applicationForm"
+      (ngSubmit)="submitApplication()"
+      novalidate
+      class="mt-6"
+    >
+      <section aria-labelledby="improved-candidate-details-heading">
+        <h4 id="improved-candidate-details-heading" class="text-base font-bold text-slate-950">
+          Candidate details
+        </h4>
+        <div class="mt-4 grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="improved-full-name" class="block text-sm font-semibold text-slate-800">
+              Full name (required)
+            </label>
+            <p id="improved-full-name-help" class="mt-1 text-sm text-slate-600">
+              Enter your full name as you would like it to appear on the application.
+            </p>
+            <input
+              #improvedFullName
+              id="improved-full-name"
+              type="text"
+              formControlName="fullName"
+              required
+              autocomplete="name"
+              aria-describedby="improved-full-name-help improved-full-name-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.fullName.invalid &&
+                applicationForm.controls.fullName.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (
+              applicationForm.controls.fullName.invalid && applicationForm.controls.fullName.touched
+            ) {
+              <p id="improved-full-name-error" class="mt-2 text-sm font-medium text-red-800">
+                Enter your full name.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="improved-email" class="block text-sm font-semibold text-slate-800">
+              Email address (required)
+            </label>
+            <p id="improved-email-help" class="mt-1 text-sm text-slate-600">
+              Use an email address you can access.
+            </p>
+            <input
+              id="improved-email"
+              type="email"
+              formControlName="email"
+              required
+              autocomplete="email"
+              aria-describedby="improved-email-help improved-email-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.email.invalid && applicationForm.controls.email.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (applicationForm.controls.email.invalid && applicationForm.controls.email.touched) {
+              <p id="improved-email-error" class="mt-2 text-sm font-medium text-red-800">
+                Enter a valid email address.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="improved-phone" class="block text-sm font-semibold text-slate-800">
+              Phone number (required)
+            </label>
+            <p id="improved-phone-help" class="mt-1 text-sm text-slate-600">
+              Include at least 7 digits.
+            </p>
+            <input
+              id="improved-phone"
+              type="tel"
+              formControlName="phone"
+              required
+              autocomplete="tel"
+              aria-describedby="improved-phone-help improved-phone-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched) {
+              <p id="improved-phone-error" class="mt-2 text-sm font-medium text-red-800">
+                Enter a phone number with at least 7 digits.
+              </p>
+            }
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="improved-location" class="block text-sm font-semibold text-slate-800">
+              Location (required)
+            </label>
+            <p id="improved-location-help" class="mt-1 text-sm text-slate-600">
+              Enter your city and country, for example: Nairobi, Kenya.
+            </p>
+            <input
+              id="improved-location"
+              type="text"
+              formControlName="location"
+              required
+              aria-describedby="improved-location-help improved-location-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.location.invalid &&
+                applicationForm.controls.location.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (
+              applicationForm.controls.location.invalid && applicationForm.controls.location.touched
+            ) {
+              <p id="improved-location-error" class="mt-2 text-sm font-medium text-red-800">
+                Enter your city and country.
+              </p>
+            }
+          </div>
+
+          <div class="sm:col-span-2">
+            <label
+              for="improved-years-experience"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Years of relevant experience (required)
+            </label>
+            <p id="improved-years-experience-help" class="mt-1 text-sm text-slate-600">
+              Choose the range that best matches your relevant experience.
+            </p>
+            <select
+              id="improved-years-experience"
+              formControlName="yearsExperience"
+              required
+              aria-describedby="improved-years-experience-help improved-years-experience-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.yearsExperience.invalid &&
+                applicationForm.controls.yearsExperience.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            >
+              <option value="" disabled>Select your experience</option>
+              @for (option of experienceOptions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+            @if (
+              applicationForm.controls.yearsExperience.invalid &&
+              applicationForm.controls.yearsExperience.touched
+            ) {
+              <p id="improved-years-experience-error" class="mt-2 text-sm font-medium text-red-800">
+                Select your years of relevant experience.
+              </p>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="improved-role-application-heading"
+        class="mt-8 border-t border-slate-200 pt-8"
+      >
+        <h4 id="improved-role-application-heading" class="text-base font-bold text-slate-950">
+          Role and application
+        </h4>
+        <div class="mt-4 space-y-5">
+          <div>
+            <label for="improved-role" class="block text-sm font-semibold text-slate-800">
+              Role (required)
+            </label>
+            <p id="improved-role-help" class="mt-1 text-sm text-slate-600">
+              Choose the role you are applying for.
+            </p>
+            <select
+              id="improved-role"
+              formControlName="role"
+              required
+              aria-describedby="improved-role-help improved-role-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.role.invalid && applicationForm.controls.role.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            >
+              <option value="" disabled>Select a role</option>
+              @for (option of roleOptions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+            @if (applicationForm.controls.role.invalid && applicationForm.controls.role.touched) {
+              <p id="improved-role-error" class="mt-2 text-sm font-medium text-red-800">
+                Select the role.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="improved-resume" class="block text-sm font-semibold text-slate-800">
+              Resume (required)
+            </label>
+            <p id="improved-resume-help" class="mt-1 text-sm text-slate-600">
+              PDF only, up to 5 MB.
+            </p>
+            <input
+              #improvedResume
+              id="improved-resume"
+              type="file"
+              required
+              accept=".pdf,application/pdf"
+              aria-describedby="improved-resume-help improved-resume-error improved-resume-name"
+              [attr.aria-invalid]="resumeError() ? 'true' : null"
+              (change)="handleResumeChange($event)"
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700"
+            />
+            @if (resumeName()) {
+              <p id="improved-resume-name" class="mt-2 text-sm text-slate-700">
+                Selected resume: {{ resumeName() }}
+              </p>
+            } @else {
+              <span id="improved-resume-name" class="sr-only">No resume selected</span>
+            }
+            @if (resumeError()) {
+              <p id="improved-resume-error" class="mt-2 text-sm font-medium text-red-800">
+                {{ resumeError() }}
+              </p>
+            }
+          </div>
+
+          <div>
+            <label
+              for="improved-application-statement"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Application statement (required)
+            </label>
+            <p id="improved-application-statement-help" class="mt-1 text-sm text-slate-600">
+              Briefly describe your relevant experience. Maximum 1500 characters.
+            </p>
+            <textarea
+              id="improved-application-statement"
+              formControlName="applicationStatement"
+              required
+              maxlength="1500"
+              rows="7"
+              aria-describedby="improved-application-statement-help improved-application-statement-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.applicationStatement.invalid &&
+                applicationForm.controls.applicationStatement.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            ></textarea>
+            @if (
+              applicationForm.controls.applicationStatement.invalid &&
+              applicationForm.controls.applicationStatement.touched
+            ) {
+              <p
+                id="improved-application-statement-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Enter a statement of 1500 characters or fewer.
+              </p>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="improved-review-submission-heading"
+        class="mt-8 border-t border-slate-200 pt-8"
+      >
+        <h4 id="improved-review-submission-heading" class="text-base font-bold text-slate-950">
+          Review and submission
+        </h4>
+        <p class="mt-2 text-sm text-slate-600">
+          Review your details, then submit the fictional application.
+        </p>
+
+        @if (submissionStatus() === 'submitting') {
+          <p role="status" class="mt-4 rounded-lg bg-teal-50 p-4 font-medium text-teal-900">
+            Submitting your application…
+          </p>
+        }
+
+        @if (submissionStatus() === 'error') {
+          <div
+            #improvedSubmissionError
+            id="improved-submission-error-message"
+            role="alert"
+            tabindex="-1"
+            class="mt-4 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900 focus:outline-none focus:ring-2 focus:ring-red-700"
+          >
+            <p class="font-semibold">Submission failed.</p>
+            <p class="mt-1">
+              Your application was not submitted. Your entries are still here. Check your connection
+              and select Retry submission to try again.
+            </p>
+          </div>
+        }
+
+        <button
+          type="submit"
+          [disabled]="submissionStatus() === 'submitting'"
+          [attr.aria-describedby]="
+            submissionStatus() === 'error' ? 'improved-submission-error-message' : null
+          "
+          class="mt-5 w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
+        >
+          @switch (submissionStatus()) {
+            @case ('error') {
+              Retry submission
+            }
+            @case ('submitting') {
+              Submitting…
+            }
+            @default {
+              Submit application
+            }
+          }
+        </button>
+      </section>
+    </form>
+  </section>
+</section>

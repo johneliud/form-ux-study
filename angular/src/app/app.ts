@@ -22,6 +22,7 @@ import { AmbiguousSubmissionStateComponent } from './demonstrations/ambiguous-su
 import { GenericSubmissionErrorComponent } from './demonstrations/generic-submission-error.component';
 import { ImprovedNameValidationComponent } from './demonstrations/improved-name-validation.component';
 import { ImprovedRequiredDropdownComponent } from './demonstrations/improved-required-dropdown.component';
+import { ImprovedSubmissionErrorComponent } from './demonstrations/improved-submission-error.component';
 import { IncompleteRequiredDropdownComponent } from './demonstrations/incomplete-required-dropdown.component';
 import { KeyboardInaccessibleControlComponent } from './demonstrations/keyboard-inaccessible-control.component';
 import { LostProgressComponent } from './demonstrations/lost-progress.component';
@@ -134,6 +135,7 @@ interface ApplicationFormControls {
     ImprovedNameValidationComponent,
     RestrictiveNameValidationComponent,
     GenericSubmissionErrorComponent,
+    ImprovedSubmissionErrorComponent,
     AmbiguousSubmissionStateComponent,
     KeyboardInaccessibleControlComponent,
     LostProgressComponent,
