@@ -3,6 +3,7 @@ import AmbiguousSubmissionState from './demonstrations/AmbiguousSubmissionState'
 import GenericSubmissionError from './demonstrations/GenericSubmissionError'
 import ImprovedAmbiguousSubmissionState from './demonstrations/ImprovedAmbiguousSubmissionState'
 import ImprovedKeyboardAccessibleControl from './demonstrations/ImprovedKeyboardAccessibleControl'
+import ImprovedLostProgress from './demonstrations/ImprovedLostProgress'
 import ImprovedNameValidation from './demonstrations/ImprovedNameValidation'
 import ImprovedRequiredDropdown from './demonstrations/ImprovedRequiredDropdown'
 import ImprovedSubmissionError from './demonstrations/ImprovedSubmissionError'
@@ -302,6 +303,12 @@ function App() {
               className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
             >
               Try demonstration 6: lost application progress
+            </a>
+            <a
+              href="#improved-lost-progress"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try improved demonstration 6: recoverable application progress
             </a>
           </nav>
         </header>
@@ -660,6 +667,7 @@ function App() {
         <KeyboardInaccessibleControl />
         <ImprovedKeyboardAccessibleControl />
         <LostProgress />
+        <ImprovedLostProgress />
       </div>
     </main>
   )
