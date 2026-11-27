@@ -20,6 +20,7 @@ import {
 } from '@angular/forms';
 import { AmbiguousSubmissionStateComponent } from './demonstrations/ambiguous-submission-state.component';
 import { GenericSubmissionErrorComponent } from './demonstrations/generic-submission-error.component';
+import { ImprovedNameValidationComponent } from './demonstrations/improved-name-validation.component';
 import { ImprovedRequiredDropdownComponent } from './demonstrations/improved-required-dropdown.component';
 import { IncompleteRequiredDropdownComponent } from './demonstrations/incomplete-required-dropdown.component';
 import { KeyboardInaccessibleControlComponent } from './demonstrations/keyboard-inaccessible-control.component';
@@ -130,6 +131,7 @@ interface ApplicationFormControls {
     FileValueAccessor,
     IncompleteRequiredDropdownComponent,
     ImprovedRequiredDropdownComponent,
+    ImprovedNameValidationComponent,
     RestrictiveNameValidationComponent,
     GenericSubmissionErrorComponent,
     AmbiguousSubmissionStateComponent,
