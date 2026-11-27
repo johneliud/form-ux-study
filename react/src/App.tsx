@@ -3,6 +3,7 @@ import AmbiguousSubmissionState from './demonstrations/AmbiguousSubmissionState'
 import GenericSubmissionError from './demonstrations/GenericSubmissionError'
 import IncompleteRequiredDropdown from './demonstrations/IncompleteRequiredDropdown'
 import KeyboardInaccessibleControl from './demonstrations/KeyboardInaccessibleControl'
+import LostProgress from './demonstrations/LostProgress'
 import RestrictiveNameValidation from './demonstrations/RestrictiveNameValidation'
 import './App.css'
 
@@ -260,6 +261,12 @@ function App() {
               className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
             >
               Try demonstration 5: keyboard-inaccessible resume upload
+            </a>
+            <a
+              href="#lost-progress"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try demonstration 6: lost application progress
             </a>
           </nav>
         </header>
@@ -612,6 +619,7 @@ function App() {
         <GenericSubmissionError />
         <AmbiguousSubmissionState />
         <KeyboardInaccessibleControl />
+        <LostProgress />
       </div>
     </main>
   )
