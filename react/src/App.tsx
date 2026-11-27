@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import AmbiguousSubmissionState from './demonstrations/AmbiguousSubmissionState'
 import GenericSubmissionError from './demonstrations/GenericSubmissionError'
 import ImprovedAmbiguousSubmissionState from './demonstrations/ImprovedAmbiguousSubmissionState'
+import ImprovedKeyboardAccessibleControl from './demonstrations/ImprovedKeyboardAccessibleControl'
 import ImprovedNameValidation from './demonstrations/ImprovedNameValidation'
 import ImprovedRequiredDropdown from './demonstrations/ImprovedRequiredDropdown'
 import ImprovedSubmissionError from './demonstrations/ImprovedSubmissionError'
@@ -289,6 +290,12 @@ function App() {
               className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
             >
               Try demonstration 5: keyboard-inaccessible resume upload
+            </a>
+            <a
+              href="#improved-keyboard-accessible-control"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try improved demonstration 5: keyboard-operable resume upload
             </a>
             <a
               href="#lost-progress"
@@ -651,6 +658,7 @@ function App() {
         <AmbiguousSubmissionState />
         <ImprovedAmbiguousSubmissionState />
         <KeyboardInaccessibleControl />
+        <ImprovedKeyboardAccessibleControl />
         <LostProgress />
       </div>
     </main>
