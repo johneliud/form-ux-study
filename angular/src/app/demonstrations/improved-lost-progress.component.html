@@ -1,0 +1,468 @@
+<section
+  id="improved-lost-progress"
+  aria-labelledby="improved-lost-progress-heading"
+  class="mt-12 rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm sm:p-8"
+>
+  <div class="max-w-3xl">
+    <p class="text-sm font-semibold tracking-wide text-emerald-800 uppercase">
+      Improved UX demonstration 6
+    </p>
+    <h2 id="improved-lost-progress-heading" class="mt-2 text-2xl font-bold text-slate-950">
+      Application progress survives a refresh
+    </h2>
+    <p class="mt-3 leading-7 text-slate-700">
+      <strong class="font-semibold">What improves:</strong> the text and select values are saved to
+      this browser session as a draft, the saving state is reported honestly, and the draft is
+      restored automatically when the page is reopened.
+    </p>
+    <p class="mt-2 leading-7 text-slate-700">
+      <strong class="font-semibold">Impact:</strong> an interruption no longer costs the applicant a
+      long form, so effort is preserved instead of repeated.
+    </p>
+    <a
+      href="#lost-progress"
+      class="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+    >
+      Compare the poor lost-progress demonstration
+    </a>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <section
+      aria-labelledby="improved-lost-progress-recovery-heading"
+      class="rounded-xl bg-slate-50 p-5"
+    >
+      <h3 id="improved-lost-progress-recovery-heading" class="text-lg font-bold text-slate-950">
+        Reproduce the recovery
+      </h3>
+      <ol class="mt-4 space-y-3 text-sm leading-6 text-slate-700">
+        <li>
+          <strong class="font-semibold text-slate-900">1. Fill the form.</strong> Use the fictional
+          sample details and watch the draft status change to saved.
+        </li>
+        <li>
+          <strong class="font-semibold text-slate-900">2. Refresh the page.</strong> The browser
+          reads the saved draft and restores the text and select values.
+        </li>
+        <li>
+          <strong class="font-semibold text-slate-900">3. Re-attach the resume.</strong> Browsers
+          cannot restore a file selection, so the file input starts empty again.
+        </li>
+        <li>
+          <strong class="font-semibold text-slate-900">4. Discard the draft.</strong> The form and
+          the saved draft are both cleared.
+        </li>
+      </ol>
+    </section>
+
+    <section
+      aria-labelledby="improved-lost-progress-privacy-heading"
+      class="rounded-xl bg-slate-50 p-5"
+    >
+      <h3 id="improved-lost-progress-privacy-heading" class="text-lg font-bold text-slate-950">
+        Scope and limitations
+      </h3>
+      <p class="mt-4 text-sm leading-6 text-slate-700">
+        The draft lives in this browser tab's session storage only. Nothing is sent to a server, no
+        account is involved, and the draft disappears when the tab is closed or the draft is
+        discarded. Only text and select values are stored; file contents are never written to
+        storage.
+      </p>
+    </section>
+  </div>
+
+  <section
+    aria-labelledby="improved-lost-progress-application-heading"
+    class="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
+  >
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h3
+          id="improved-lost-progress-application-heading"
+          class="text-lg font-bold text-slate-950"
+        >
+          Job application
+        </h3>
+        <p class="mt-2 text-sm text-slate-600">All fields in this section are required.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          (click)="fillSampleDetails()"
+          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+        >
+          Fill sample text details
+        </button>
+        <button
+          id="improved-lost-progress-discard-button"
+          type="button"
+          (click)="discardDraft()"
+          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+        >
+          Discard draft
+        </button>
+      </div>
+    </div>
+
+    <div
+      role="status"
+      aria-live="polite"
+      class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800"
+    >
+      @switch (draftStatus()) {
+        @case ('saving') {
+          <p class="font-semibold">Saving draft…</p>
+        }
+        @case ('saved') {
+          <p class="font-semibold">Draft saved in this browser session.</p>
+          <p class="mt-1">You can refresh the page and return to it. The resume is not saved.</p>
+        }
+        @case ('restored') {
+          <p class="font-semibold">Draft restored from this browser session.</p>
+          <p class="mt-1">
+            Re-attach your resume before submitting; file contents are never saved.
+          </p>
+        }
+        @case ('error') {
+          <p class="font-semibold">This browser could not save the draft.</p>
+          <p class="mt-1">A refresh will lose the values in this form.</p>
+        }
+        @case ('discarded') {
+          <p class="font-semibold">Draft discarded.</p>
+          <p class="mt-1">The form and the saved draft are empty.</p>
+        }
+        @default {
+          <p class="font-semibold">No draft saved yet.</p>
+          <p class="mt-1">
+            Entered values are saved automatically in this browser session as you type.
+          </p>
+        }
+      }
+    </div>
+
+    <form [formGroup]="applicationForm" (ngSubmit)="preventSubmit($event)" novalidate class="mt-6">
+      <section aria-labelledby="improved-lost-progress-candidate-details-heading">
+        <h4
+          id="improved-lost-progress-candidate-details-heading"
+          class="text-base font-bold text-slate-950"
+        >
+          Candidate details
+        </h4>
+        <div class="mt-4 grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label
+              for="improved-lost-progress-full-name"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Full name (required)
+            </label>
+            <p id="improved-lost-progress-full-name-help" class="mt-1 text-sm text-slate-600">
+              Enter your full name as you would like it to appear on the application.
+            </p>
+            <input
+              #improvedLostProgressFullName
+              id="improved-lost-progress-full-name"
+              type="text"
+              formControlName="fullName"
+              required
+              autocomplete="name"
+              aria-describedby="improved-lost-progress-full-name-help improved-lost-progress-full-name-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.fullName.invalid &&
+                applicationForm.controls.fullName.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (
+              applicationForm.controls.fullName.invalid && applicationForm.controls.fullName.touched
+            ) {
+              <p
+                id="improved-lost-progress-full-name-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Enter your full name.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label
+              for="improved-lost-progress-email"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Email address (required)
+            </label>
+            <p id="improved-lost-progress-email-help" class="mt-1 text-sm text-slate-600">
+              Use an email address you can access.
+            </p>
+            <input
+              id="improved-lost-progress-email"
+              type="email"
+              formControlName="email"
+              required
+              autocomplete="email"
+              aria-describedby="improved-lost-progress-email-help improved-lost-progress-email-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.email.invalid && applicationForm.controls.email.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (applicationForm.controls.email.invalid && applicationForm.controls.email.touched) {
+              <p
+                id="improved-lost-progress-email-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Enter a valid email address.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label
+              for="improved-lost-progress-phone"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Phone number (required)
+            </label>
+            <p id="improved-lost-progress-phone-help" class="mt-1 text-sm text-slate-600">
+              Include at least 7 digits.
+            </p>
+            <input
+              id="improved-lost-progress-phone"
+              type="tel"
+              formControlName="phone"
+              required
+              autocomplete="tel"
+              aria-describedby="improved-lost-progress-phone-help improved-lost-progress-phone-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched) {
+              <p
+                id="improved-lost-progress-phone-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Enter a phone number with at least 7 digits.
+              </p>
+            }
+          </div>
+
+          <div class="sm:col-span-2">
+            <label
+              for="improved-lost-progress-location"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Location (required)
+            </label>
+            <p id="improved-lost-progress-location-help" class="mt-1 text-sm text-slate-600">
+              Enter your city and country, for example: Nairobi, Kenya.
+            </p>
+            <input
+              id="improved-lost-progress-location"
+              type="text"
+              formControlName="location"
+              required
+              aria-describedby="improved-lost-progress-location-help improved-lost-progress-location-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.location.invalid &&
+                applicationForm.controls.location.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (
+              applicationForm.controls.location.invalid && applicationForm.controls.location.touched
+            ) {
+              <p
+                id="improved-lost-progress-location-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Enter your city and country.
+              </p>
+            }
+          </div>
+
+          <div class="sm:col-span-2">
+            <label
+              for="improved-lost-progress-years-experience"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Years of relevant experience (required)
+            </label>
+            <p
+              id="improved-lost-progress-years-experience-help"
+              class="mt-1 text-sm text-slate-600"
+            >
+              Choose the range that best matches your relevant experience.
+            </p>
+            <select
+              id="improved-lost-progress-years-experience"
+              formControlName="yearsExperience"
+              required
+              aria-describedby="improved-lost-progress-years-experience-help improved-lost-progress-years-experience-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.yearsExperience.invalid &&
+                applicationForm.controls.yearsExperience.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            >
+              <option value="" disabled>Select your experience</option>
+              @for (option of experienceOptions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+            @if (
+              applicationForm.controls.yearsExperience.invalid &&
+              applicationForm.controls.yearsExperience.touched
+            ) {
+              <p
+                id="improved-lost-progress-years-experience-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Select your years of relevant experience.
+              </p>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="improved-lost-progress-role-application-heading"
+        class="mt-8 border-t border-slate-200 pt-8"
+      >
+        <h4
+          id="improved-lost-progress-role-application-heading"
+          class="text-base font-bold text-slate-950"
+        >
+          Role and application
+        </h4>
+        <div class="mt-4 space-y-5">
+          <div>
+            <label
+              for="improved-lost-progress-role"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Role (required)
+            </label>
+            <p id="improved-lost-progress-role-help" class="mt-1 text-sm text-slate-600">
+              Choose the role you are applying for.
+            </p>
+            <select
+              id="improved-lost-progress-role"
+              formControlName="role"
+              required
+              aria-describedby="improved-lost-progress-role-help improved-lost-progress-role-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.role.invalid && applicationForm.controls.role.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            >
+              <option value="" disabled>Select a role</option>
+              @for (option of roleOptions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+            @if (applicationForm.controls.role.invalid && applicationForm.controls.role.touched) {
+              <p
+                id="improved-lost-progress-role-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Select the role.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label
+              for="improved-lost-progress-resume"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Resume (required)
+            </label>
+            <p id="improved-lost-progress-resume-help" class="mt-1 text-sm text-slate-600">
+              PDF only, up to 5 MB. The file itself is never saved to the draft.
+            </p>
+            <input
+              #improvedLostProgressResume
+              id="improved-lost-progress-resume"
+              type="file"
+              required
+              accept=".pdf,application/pdf"
+              aria-describedby="improved-lost-progress-resume-help improved-lost-progress-resume-name"
+              (change)="handleResumeChange($event)"
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30"
+            />
+            @if (resumeName()) {
+              <p id="improved-lost-progress-resume-name" class="mt-2 text-sm text-slate-700">
+                Selected resume: {{ resumeName() }}
+              </p>
+            } @else {
+              <span id="improved-lost-progress-resume-name" class="sr-only"
+                >No resume selected</span
+              >
+            }
+          </div>
+
+          <div>
+            <label
+              for="improved-lost-progress-application-statement"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Application statement (required)
+            </label>
+            <p
+              id="improved-lost-progress-application-statement-help"
+              class="mt-1 text-sm text-slate-600"
+            >
+              Briefly describe your relevant experience. Maximum 1500 characters.
+            </p>
+            <textarea
+              id="improved-lost-progress-application-statement"
+              formControlName="applicationStatement"
+              required
+              maxlength="1500"
+              rows="7"
+              aria-describedby="improved-lost-progress-application-statement-help improved-lost-progress-application-statement-error"
+              [attr.aria-invalid]="
+                applicationForm.controls.applicationStatement.invalid &&
+                applicationForm.controls.applicationStatement.touched
+                  ? 'true'
+                  : null
+              "
+              class="mt-2 block w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            ></textarea>
+            @if (
+              applicationForm.controls.applicationStatement.invalid &&
+              applicationForm.controls.applicationStatement.touched
+            ) {
+              <p
+                id="improved-lost-progress-application-statement-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Enter a statement of 1500 characters or fewer.
+              </p>
+            }
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <p class="mt-4 text-sm leading-6 text-slate-600">
+      This local demonstration keeps your draft in browser session storage and never submits an
+      application.
+    </p>
+  </section>
+</section>

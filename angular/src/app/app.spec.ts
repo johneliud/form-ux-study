@@ -212,6 +212,23 @@ describe('App', () => {
     );
   });
 
+  it('keeps every poor demonstration while linking to improved draft recovery', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const baselineForm = element.querySelector('form')!;
+
+    expect(baselineForm.querySelectorAll('label')).toHaveLength(8);
+    expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
+    expect(element.querySelector('app-restrictive-name-validation')).toBeTruthy();
+    expect(element.querySelector('app-generic-submission-error')).toBeTruthy();
+    expect(element.querySelector('app-ambiguous-submission-state')).toBeTruthy();
+    expect(element.querySelector('app-keyboard-inaccessible-control')).toBeTruthy();
+    expect(element.querySelector('app-lost-progress')).toBeTruthy();
+    expect(element.querySelector('app-improved-lost-progress')).toBeTruthy();
+    expect(element.querySelector('a[href="#improved-lost-progress"]')?.textContent).toContain(
+      'recoverable application progress',
+    );
+  });
+
   it('keeps a selected resume file in form state', () => {
     const element = fixture.nativeElement as HTMLElement;
     const resumeInput = element.querySelector<HTMLInputElement>('#resume');
