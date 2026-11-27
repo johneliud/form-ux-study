@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import AmbiguousSubmissionState from './demonstrations/AmbiguousSubmissionState'
 import GenericSubmissionError from './demonstrations/GenericSubmissionError'
+import ImprovedRequiredDropdown from './demonstrations/ImprovedRequiredDropdown'
 import IncompleteRequiredDropdown from './demonstrations/IncompleteRequiredDropdown'
 import KeyboardInaccessibleControl from './demonstrations/KeyboardInaccessibleControl'
 import LostProgress from './demonstrations/LostProgress'
@@ -237,6 +238,12 @@ function App() {
               className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
             >
               Try demonstration 1: incomplete required role list
+            </a>
+            <a
+              href="#improved-required-dropdown"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try improved demonstration 1: truthful required role list
             </a>
             <a
               href="#restrictive-name-validation"
@@ -615,6 +622,7 @@ function App() {
         )}
 
         <IncompleteRequiredDropdown />
+        <ImprovedRequiredDropdown />
         <RestrictiveNameValidation />
         <GenericSubmissionError />
         <AmbiguousSubmissionState />
