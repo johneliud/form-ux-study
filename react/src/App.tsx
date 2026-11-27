@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import AmbiguousSubmissionState from './demonstrations/AmbiguousSubmissionState'
 import GenericSubmissionError from './demonstrations/GenericSubmissionError'
+import ImprovedAmbiguousSubmissionState from './demonstrations/ImprovedAmbiguousSubmissionState'
 import ImprovedNameValidation from './demonstrations/ImprovedNameValidation'
 import ImprovedRequiredDropdown from './demonstrations/ImprovedRequiredDropdown'
 import ImprovedSubmissionError from './demonstrations/ImprovedSubmissionError'
@@ -276,6 +277,12 @@ function App() {
               className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
             >
               Try demonstration 4: ambiguous submission state
+            </a>
+            <a
+              href="#improved-ambiguous-submission-state"
+              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            >
+              Try improved demonstration 4: clear submission status
             </a>
             <a
               href="#keyboard-inaccessible-control"
@@ -642,6 +649,7 @@ function App() {
         <GenericSubmissionError />
         <ImprovedSubmissionError />
         <AmbiguousSubmissionState />
+        <ImprovedAmbiguousSubmissionState />
         <KeyboardInaccessibleControl />
         <LostProgress />
       </div>
