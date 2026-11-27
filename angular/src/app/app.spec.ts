@@ -57,6 +57,23 @@ describe('App', () => {
     expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
   });
 
+  it('keeps the baseline and all poor demonstrations while linking to the improved dropdown', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const baselineForm = element.querySelector('form')!;
+
+    expect(baselineForm.querySelectorAll('label')).toHaveLength(8);
+    expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
+    expect(element.querySelector('app-restrictive-name-validation')).toBeTruthy();
+    expect(element.querySelector('app-generic-submission-error')).toBeTruthy();
+    expect(element.querySelector('app-ambiguous-submission-state')).toBeTruthy();
+    expect(element.querySelector('app-keyboard-inaccessible-control')).toBeTruthy();
+    expect(element.querySelector('app-lost-progress')).toBeTruthy();
+    expect(element.querySelector('app-improved-required-dropdown')).toBeTruthy();
+    expect(element.querySelector('a[href="#improved-required-dropdown"]')?.textContent).toContain(
+      'truthful required role list',
+    );
+  });
+
   it('keeps the baseline and first demonstration while linking to name validation', () => {
     const element = fixture.nativeElement as HTMLElement;
     const baselineForm = element.querySelector('form')!;

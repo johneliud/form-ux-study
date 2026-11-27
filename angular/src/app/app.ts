@@ -20,6 +20,7 @@ import {
 } from '@angular/forms';
 import { AmbiguousSubmissionStateComponent } from './demonstrations/ambiguous-submission-state.component';
 import { GenericSubmissionErrorComponent } from './demonstrations/generic-submission-error.component';
+import { ImprovedRequiredDropdownComponent } from './demonstrations/improved-required-dropdown.component';
 import { IncompleteRequiredDropdownComponent } from './demonstrations/incomplete-required-dropdown.component';
 import { KeyboardInaccessibleControlComponent } from './demonstrations/keyboard-inaccessible-control.component';
 import { LostProgressComponent } from './demonstrations/lost-progress.component';
@@ -128,6 +129,7 @@ interface ApplicationFormControls {
     ReactiveFormsModule,
     FileValueAccessor,
     IncompleteRequiredDropdownComponent,
+    ImprovedRequiredDropdownComponent,
     RestrictiveNameValidationComponent,
     GenericSubmissionErrorComponent,
     AmbiguousSubmissionStateComponent,

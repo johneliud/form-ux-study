@@ -1,0 +1,162 @@
+<section
+  id="improved-required-dropdown"
+  aria-labelledby="improved-required-dropdown-heading"
+  class="mt-12 rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm sm:p-8"
+>
+  <div class="max-w-3xl">
+    <p class="text-sm font-semibold tracking-wide text-emerald-800 uppercase">
+      Improved UX demonstration 1
+    </p>
+    <h2 id="improved-required-dropdown-heading" class="mt-2 text-2xl font-bold text-slate-950">
+      Every role is available, with a truthful fallback
+    </h2>
+    <p class="mt-3 leading-7 text-slate-700">
+      <strong class="font-semibold">What improves:</strong> the role list includes every open role,
+      including Senior Frontend Engineer, and offers an “Other / not listed” path when the list
+      still does not fit.
+    </p>
+    <p class="mt-2 leading-7 text-slate-700">
+      <strong class="font-semibold">Impact:</strong> the applicant can answer accurately instead of
+      leaving the field blank or choosing a misleading role, so the application can continue without
+      compromising the candidate’s information.
+    </p>
+    <a
+      href="#incomplete-role-dropdown"
+      class="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+    >
+      Compare the poor dropdown demonstration
+    </a>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <section
+      aria-labelledby="improved-candidate-context-heading"
+      class="rounded-xl bg-slate-50 p-5"
+    >
+      <h3 id="improved-candidate-context-heading" class="text-lg font-bold text-slate-950">
+        Candidate context
+      </h3>
+      <dl class="mt-4 grid gap-x-4 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
+        <dt class="font-semibold text-slate-700">Full name</dt>
+        <dd class="text-slate-900">Amara O'Brien-Nakamura</dd>
+        <dt class="font-semibold text-slate-700">Email</dt>
+        <dd class="text-slate-900">amara.obrien@example.test</dd>
+        <dt class="font-semibold text-slate-700">Phone</dt>
+        <dd class="text-slate-900">+44 7700 900123</dd>
+        <dt class="font-semibold text-slate-700">Location</dt>
+        <dd class="text-slate-900">Nairobi, Kenya</dd>
+        <dt class="font-semibold text-slate-700">Experience</dt>
+        <dd class="text-slate-900">7-9 years</dd>
+        <dt class="font-semibold text-slate-700">Target role</dt>
+        <dd class="text-slate-950">Senior Frontend Engineer</dd>
+        <dt class="font-semibold text-slate-700">Resume</dt>
+        <dd class="text-slate-900">amara-obrien-nakamura-resume.pdf</dd>
+      </dl>
+      <div class="mt-5 border-t border-slate-200 pt-4">
+        <p class="text-sm font-semibold text-slate-700">Application statement</p>
+        <p class="mt-2 text-sm leading-6 text-slate-900">
+          I build accessible web interfaces with Angular and React, and I led the frontend rework
+          that turned our inconsistent design system into a documented one. I would like to bring
+          that experience to the frontend platform team at Alderbrook Labs.
+        </p>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="improved-role-attempt-heading"
+      class="rounded-xl border border-slate-200 p-5"
+    >
+      <h3 id="improved-role-attempt-heading" class="text-lg font-bold text-slate-950">
+        Role selection
+      </h3>
+      <p class="mt-2 text-sm leading-6 text-slate-600">
+        Try the required field exactly as an applicant would.
+      </p>
+
+      <form #roleFormElement [formGroup]="roleForm" (ngSubmit)="attemptSubmission()" novalidate>
+        <div class="mt-5">
+          <label
+            for="improved-demonstration-role"
+            class="block text-sm font-semibold text-slate-800"
+          >
+            Role (required)
+          </label>
+          <p id="improved-demonstration-role-help" class="mt-1 text-sm text-slate-600">
+            Choose the role you are applying for.
+          </p>
+          <select
+            id="improved-demonstration-role"
+            formControlName="role"
+            required
+            aria-describedby="improved-demonstration-role-help improved-demonstration-role-error"
+            [attr.aria-invalid]="roleControl.invalid && roleControl.touched ? 'true' : null"
+            (change)="handleRoleChange()"
+            class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+          >
+            <option value="" disabled>Select a role</option>
+            @for (option of roleOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+          @if (roleControl.invalid && roleControl.touched) {
+            <p id="improved-demonstration-role-error" class="mt-2 text-sm font-medium text-red-800">
+              Select the role.
+            </p>
+          }
+        </div>
+
+        @if (roleControl.value === otherRole) {
+          <div class="mt-5">
+            <label
+              for="improved-demonstration-alternative-role"
+              class="block text-sm font-semibold text-slate-800"
+            >
+              Role not listed (required)
+            </label>
+            <p
+              id="improved-demonstration-alternative-role-help"
+              class="mt-1 text-sm text-slate-600"
+            >
+              Enter the role you are applying for.
+            </p>
+            <input
+              id="improved-demonstration-alternative-role"
+              type="text"
+              formControlName="alternativeRole"
+              required
+              aria-describedby="improved-demonstration-alternative-role-help improved-demonstration-alternative-role-error"
+              [attr.aria-invalid]="
+                alternativeRoleControl.invalid && alternativeRoleControl.touched ? 'true' : null
+              "
+              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            />
+            @if (alternativeRoleControl.invalid && alternativeRoleControl.touched) {
+              <p
+                id="improved-demonstration-alternative-role-error"
+                class="mt-2 text-sm font-medium text-red-800"
+              >
+                Enter the role you are applying for.
+              </p>
+            }
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="mt-6 w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 sm:w-auto"
+        >
+          Submit application
+        </button>
+      </form>
+
+      @if (submittedAnswer()) {
+        <p
+          role="status"
+          class="mt-5 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm leading-6 text-emerald-950"
+        >
+          The form accepts “{{ submittedAnswer() }}” and can continue with an accurate application.
+        </p>
+      }
+    </section>
+  </div>
+</section>
