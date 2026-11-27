@@ -179,6 +179,23 @@ describe('App', () => {
     ).toContain('keyboard-inaccessible resume upload');
   });
 
+  it('keeps every poor demonstration while linking to improved keyboard access', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const baselineForm = element.querySelector('form')!;
+
+    expect(baselineForm.querySelectorAll('label')).toHaveLength(8);
+    expect(element.querySelector('app-incomplete-required-dropdown')).toBeTruthy();
+    expect(element.querySelector('app-restrictive-name-validation')).toBeTruthy();
+    expect(element.querySelector('app-generic-submission-error')).toBeTruthy();
+    expect(element.querySelector('app-ambiguous-submission-state')).toBeTruthy();
+    expect(element.querySelector('app-keyboard-inaccessible-control')).toBeTruthy();
+    expect(element.querySelector('app-lost-progress')).toBeTruthy();
+    expect(element.querySelector('app-improved-keyboard-accessible-control')).toBeTruthy();
+    expect(
+      element.querySelector('a[href="#improved-keyboard-accessible-control"]')?.textContent,
+    ).toContain('keyboard-operable resume upload');
+  });
+
   it('keeps the baseline and previous demonstrations while linking to lost progress', () => {
     const element = fixture.nativeElement as HTMLElement;
     const baselineForm = element.querySelector('form')!;
