@@ -54,7 +54,7 @@ describe('ImprovedNameValidationComponent', () => {
     expect(element.querySelector('#improved-name')?.getAttribute('autocomplete')).toBe('name');
   });
 
-  it.each(["O'Connor", 'Anne-Marie', 'José', 'Amina Otieno'])(
+  it.each(["Amara O'Brien-Nakamura", "O'Connor", 'Anne-Marie', 'José', 'Amina Otieno'])(
     'accepts the legitimate name %s',
     (name) => {
       selectExample(name);

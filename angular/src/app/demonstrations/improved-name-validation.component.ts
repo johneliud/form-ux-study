@@ -27,7 +27,13 @@ const nonWhitespaceValidator: ValidatorFn = (control: AbstractControl): Validati
 export class ImprovedNameValidationComponent {
   private readonly formElement = viewChild<ElementRef<HTMLFormElement>>('nameFormElement');
 
-  protected readonly nameExamples = ["O'Connor", 'Anne-Marie', 'José', 'Amina Otieno'] as const;
+  protected readonly nameExamples = [
+    "Amara O'Brien-Nakamura",
+    "O'Connor",
+    'Anne-Marie',
+    'José',
+    'Amina Otieno',
+  ] as const;
   protected readonly validationOutcome = signal<'idle' | 'passed'>('idle');
 
   protected readonly nameForm = new FormGroup<ImprovedNameFormControls>({

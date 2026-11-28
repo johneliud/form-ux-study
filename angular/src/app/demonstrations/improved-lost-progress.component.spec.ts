@@ -184,4 +184,43 @@ describe('ImprovedLostProgressComponent', () => {
     ).toBe('');
     expect(getStatusText()).toContain('Draft discarded.');
   });
+
+  it('keeps the draft discarded after the pending save delay elapses', () => {
+    vi.useFakeTimers();
+    createComponent();
+
+    setTextValue('improved-lost-progress-full-name', "Amara O'Brien-Nakamura");
+    vi.advanceTimersByTime(300);
+    fixture.detectChanges();
+    expect(sessionStorage.getItem(DRAFT_STORAGE_KEY)).not.toBeNull();
+
+    getDemo().querySelector<HTMLButtonElement>('#improved-lost-progress-discard-button')?.click();
+    fixture.detectChanges();
+
+    vi.advanceTimersByTime(300);
+    fixture.detectChanges();
+
+    expect(sessionStorage.getItem(DRAFT_STORAGE_KEY)).toBeNull();
+    expect(getStatusText()).toContain('Draft discarded.');
+  });
+
+  it('saves again after the applicant edits a discarded draft', () => {
+    vi.useFakeTimers();
+    createComponent();
+
+    setTextValue('improved-lost-progress-full-name', "Amara O'Brien-Nakamura");
+    vi.advanceTimersByTime(300);
+    fixture.detectChanges();
+
+    getDemo().querySelector<HTMLButtonElement>('#improved-lost-progress-discard-button')?.click();
+    fixture.detectChanges();
+
+    setTextValue('improved-lost-progress-full-name', "Amara O'Brien-Nakamura");
+    vi.advanceTimersByTime(300);
+    fixture.detectChanges();
+
+    const storedDraft = JSON.parse(sessionStorage.getItem(DRAFT_STORAGE_KEY) ?? '{}');
+    expect(storedDraft.values.fullName).toBe("Amara O'Brien-Nakamura");
+    expect(getStatusText()).toContain('Draft saved in this browser session.');
+  });
 });

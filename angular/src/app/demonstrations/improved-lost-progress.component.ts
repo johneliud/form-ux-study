@@ -69,6 +69,7 @@ export class ImprovedLostProgressComponent {
     'improvedLostProgressResume',
   );
   private suppressDraftSaving = false;
+  private draftDiscarded = false;
 
   protected readonly experienceOptions = [
     'Less than 1 year',
@@ -129,6 +130,7 @@ export class ImprovedLostProgressComponent {
 
     this.applicationForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (!this.suppressDraftSaving) {
+        this.draftDiscarded = false;
         this.draftStatus.set('saving');
       }
     });
@@ -181,11 +183,16 @@ export class ImprovedLostProgressComponent {
     }
     this.resumeName.set('');
     this.removeStoredDraft();
+    this.draftDiscarded = true;
     this.draftStatus.set('discarded');
     setTimeout(() => this.fullNameInput()?.nativeElement.focus());
   }
 
   private persistDraft(): void {
+    if (this.draftDiscarded) {
+      return;
+    }
+
     const storage = this.getSessionStorage();
     if (!storage) {
       this.draftStatus.set('error');

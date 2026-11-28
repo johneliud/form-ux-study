@@ -28,7 +28,7 @@ describe('RestrictiveNameValidationComponent', () => {
     );
   });
 
-  for (const example of ["O'Connor", 'Anne-Marie', 'José']) {
+  for (const example of ["Amara O'Brien-Nakamura", "O'Connor", 'Anne-Marie', 'José']) {
     it(`rejects ${example} and focuses the name field`, async () => {
       const element = fixture.nativeElement as HTMLElement;
       const exampleButton = Array.from(element.querySelectorAll('button')).find((button) =>

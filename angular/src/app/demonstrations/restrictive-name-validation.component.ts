@@ -32,7 +32,12 @@ const englishLettersAndSpacesValidator: ValidatorFn = (
 export class RestrictiveNameValidationComponent {
   private readonly formElement = viewChild<ElementRef<HTMLFormElement>>('nameFormElement');
 
-  protected readonly rejectedNameExamples = ["O'Connor", 'Anne-Marie', 'José'] as const;
+  protected readonly rejectedNameExamples = [
+    "Amara O'Brien-Nakamura",
+    "O'Connor",
+    'Anne-Marie',
+    'José',
+  ] as const;
   protected readonly acceptedNameExample = 'Amina Otieno';
   protected readonly validationOutcome = signal<'idle' | 'passed'>('idle');
 
