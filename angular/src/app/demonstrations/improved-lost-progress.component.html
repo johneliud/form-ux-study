@@ -1,12 +1,10 @@
 <section
   id="improved-lost-progress"
   aria-labelledby="improved-lost-progress-heading"
-  class="mt-12 rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm sm:p-8"
+  class="demo-section demo-section--improved"
 >
-  <div class="max-w-3xl">
-    <p class="text-sm font-semibold tracking-wide text-emerald-800 uppercase">
-      Improved UX demonstration 6
-    </p>
+  <div class="max-w-2xl">
+    <p class="demo-eyebrow text-emerald-800">Improved UX demonstration 6</p>
     <h2 id="improved-lost-progress-heading" class="mt-2 text-2xl font-bold text-slate-950">
       Application progress survives a refresh
     </h2>
@@ -19,19 +17,13 @@
       <strong class="font-semibold">Impact:</strong> an interruption no longer costs the applicant a
       long form, so effort is preserved instead of repeated.
     </p>
-    <a
-      href="#lost-progress"
-      class="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-    >
+    <a href="#lost-progress" class="demo-link mt-4">
       Compare the poor lost-progress demonstration
     </a>
   </div>
 
   <div class="mt-8 grid gap-6 lg:grid-cols-2">
-    <section
-      aria-labelledby="improved-lost-progress-recovery-heading"
-      class="rounded-xl bg-slate-50 p-5"
-    >
+    <section aria-labelledby="improved-lost-progress-recovery-heading" class="demo-panel">
       <h3 id="improved-lost-progress-recovery-heading" class="text-lg font-bold text-slate-950">
         Reproduce the recovery
       </h3>
@@ -55,10 +47,7 @@
       </ol>
     </section>
 
-    <section
-      aria-labelledby="improved-lost-progress-privacy-heading"
-      class="rounded-xl bg-slate-50 p-5"
-    >
+    <section aria-labelledby="improved-lost-progress-privacy-heading" class="demo-panel">
       <h3 id="improved-lost-progress-privacy-heading" class="text-lg font-bold text-slate-950">
         Scope and limitations
       </h3>
@@ -73,7 +62,7 @@
 
   <section
     aria-labelledby="improved-lost-progress-application-heading"
-    class="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
+    class="demo-form-surface mt-8"
   >
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div>
@@ -86,18 +75,14 @@
         <p class="mt-2 text-sm text-slate-600">All fields in this section are required.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button
-          type="button"
-          (click)="fillSampleDetails()"
-          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
+        <button type="button" (click)="fillSampleDetails()" class="button-secondary">
           Fill sample text details
         </button>
         <button
           id="improved-lost-progress-discard-button"
           type="button"
           (click)="discardDraft()"
-          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+          class="button-secondary"
         >
           Discard draft
         </button>
@@ -114,25 +99,25 @@
           <p class="font-semibold">Saving draft…</p>
         }
         @case ('saved') {
-          <p class="font-semibold">Draft saved in this browser session.</p>
+          <p class="font-semibold">Draft saved in this browser session.&#160;</p>
           <p class="mt-1">You can refresh the page and return to it. The resume is not saved.</p>
         }
         @case ('restored') {
-          <p class="font-semibold">Draft restored from this browser session.</p>
+          <p class="font-semibold">Draft restored from this browser session.&#160;</p>
           <p class="mt-1">
             Re-attach your resume before submitting; file contents are never saved.
           </p>
         }
         @case ('error') {
-          <p class="font-semibold">This browser could not save the draft.</p>
+          <p class="font-semibold">This browser could not save the draft.&#160;</p>
           <p class="mt-1">A refresh will lose the values in this form.</p>
         }
         @case ('discarded') {
-          <p class="font-semibold">Draft discarded.</p>
+          <p class="font-semibold">Draft discarded.&#160;</p>
           <p class="mt-1">The form and the saved draft are empty.</p>
         }
         @default {
-          <p class="font-semibold">No draft saved yet.</p>
+          <p class="font-semibold">No draft saved yet.&#160;</p>
           <p class="mt-1">
             Entered values are saved automatically in this browser session as you type.
           </p>
@@ -150,13 +135,10 @@
         </h4>
         <div class="mt-4 grid gap-5 sm:grid-cols-2">
           <div class="sm:col-span-2">
-            <label
-              for="improved-lost-progress-full-name"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="improved-lost-progress-full-name" class="form-label">
               Full name (required)
             </label>
-            <p id="improved-lost-progress-full-name-help" class="mt-1 text-sm text-slate-600">
+            <p id="improved-lost-progress-full-name-help" class="form-help">
               Enter your full name as you would like it to appear on the application.
             </p>
             <input
@@ -173,28 +155,22 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (
               applicationForm.controls.fullName.invalid && applicationForm.controls.fullName.touched
             ) {
-              <p
-                id="improved-lost-progress-full-name-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="improved-lost-progress-full-name-error" class="form-error">
                 Enter your full name.
               </p>
             }
           </div>
 
           <div>
-            <label
-              for="improved-lost-progress-email"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="improved-lost-progress-email" class="form-label">
               Email address (required)
             </label>
-            <p id="improved-lost-progress-email-help" class="mt-1 text-sm text-slate-600">
+            <p id="improved-lost-progress-email-help" class="form-help">
               Use an email address you can access.
             </p>
             <input
@@ -209,26 +185,20 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (applicationForm.controls.email.invalid && applicationForm.controls.email.touched) {
-              <p
-                id="improved-lost-progress-email-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="improved-lost-progress-email-error" class="form-error">
                 Enter a valid email address.
               </p>
             }
           </div>
 
           <div>
-            <label
-              for="improved-lost-progress-phone"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="improved-lost-progress-phone" class="form-label">
               Phone number (required)
             </label>
-            <p id="improved-lost-progress-phone-help" class="mt-1 text-sm text-slate-600">
+            <p id="improved-lost-progress-phone-help" class="form-help">
               Include at least 7 digits.
             </p>
             <input
@@ -243,26 +213,20 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched) {
-              <p
-                id="improved-lost-progress-phone-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="improved-lost-progress-phone-error" class="form-error">
                 Enter a phone number with at least 7 digits.
               </p>
             }
           </div>
 
           <div class="sm:col-span-2">
-            <label
-              for="improved-lost-progress-location"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="improved-lost-progress-location" class="form-label">
               Location (required)
             </label>
-            <p id="improved-lost-progress-location-help" class="mt-1 text-sm text-slate-600">
+            <p id="improved-lost-progress-location-help" class="form-help">
               Enter your city and country, for example: Nairobi, Kenya.
             </p>
             <input
@@ -277,31 +241,22 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (
               applicationForm.controls.location.invalid && applicationForm.controls.location.touched
             ) {
-              <p
-                id="improved-lost-progress-location-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="improved-lost-progress-location-error" class="form-error">
                 Enter your city and country.
               </p>
             }
           </div>
 
           <div class="sm:col-span-2">
-            <label
-              for="improved-lost-progress-years-experience"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="improved-lost-progress-years-experience" class="form-label">
               Years of relevant experience (required)
             </label>
-            <p
-              id="improved-lost-progress-years-experience-help"
-              class="mt-1 text-sm text-slate-600"
-            >
+            <p id="improved-lost-progress-years-experience-help" class="form-help">
               Choose the range that best matches your relevant experience.
             </p>
             <select
@@ -315,7 +270,7 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             >
               <option value="" disabled>Select your experience</option>
               @for (option of experienceOptions; track option) {
@@ -326,10 +281,7 @@
               applicationForm.controls.yearsExperience.invalid &&
               applicationForm.controls.yearsExperience.touched
             ) {
-              <p
-                id="improved-lost-progress-years-experience-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="improved-lost-progress-years-experience-error" class="form-error">
                 Select your years of relevant experience.
               </p>
             }
@@ -349,13 +301,8 @@
         </h4>
         <div class="mt-4 space-y-5">
           <div>
-            <label
-              for="improved-lost-progress-role"
-              class="block text-sm font-semibold text-slate-800"
-            >
-              Role (required)
-            </label>
-            <p id="improved-lost-progress-role-help" class="mt-1 text-sm text-slate-600">
+            <label for="improved-lost-progress-role" class="form-label"> Role (required) </label>
+            <p id="improved-lost-progress-role-help" class="form-help">
               Choose the role you are applying for.
             </p>
             <select
@@ -368,7 +315,7 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             >
               <option value="" disabled>Select a role</option>
               @for (option of roleOptions; track option) {
@@ -376,23 +323,15 @@
               }
             </select>
             @if (applicationForm.controls.role.invalid && applicationForm.controls.role.touched) {
-              <p
-                id="improved-lost-progress-role-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
-                Select the role.
-              </p>
+              <p id="improved-lost-progress-role-error" class="form-error">Select the role.</p>
             }
           </div>
 
           <div>
-            <label
-              for="improved-lost-progress-resume"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="improved-lost-progress-resume" class="form-label">
               Resume (required)
             </label>
-            <p id="improved-lost-progress-resume-help" class="mt-1 text-sm text-slate-600">
+            <p id="improved-lost-progress-resume-help" class="form-help">
               PDF only, up to 5 MB. The file itself is never saved to the draft.
             </p>
             <input
@@ -403,7 +342,7 @@
               accept=".pdf,application/pdf"
               aria-describedby="improved-lost-progress-resume-help improved-lost-progress-resume-name"
               (change)="handleResumeChange($event)"
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30"
+              class="form-file-control mt-2"
             />
             @if (resumeName()) {
               <p id="improved-lost-progress-resume-name" class="mt-2 text-sm text-slate-700">
@@ -417,16 +356,10 @@
           </div>
 
           <div>
-            <label
-              for="improved-lost-progress-application-statement"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="improved-lost-progress-application-statement" class="form-label">
               Application statement (required)
             </label>
-            <p
-              id="improved-lost-progress-application-statement-help"
-              class="mt-1 text-sm text-slate-600"
-            >
+            <p id="improved-lost-progress-application-statement-help" class="form-help">
               Briefly describe your relevant experience. Maximum 1500 characters.
             </p>
             <textarea
@@ -442,16 +375,13 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2 resize-y"
             ></textarea>
             @if (
               applicationForm.controls.applicationStatement.invalid &&
               applicationForm.controls.applicationStatement.touched
             ) {
-              <p
-                id="improved-lost-progress-application-statement-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="improved-lost-progress-application-statement-error" class="form-error">
                 Enter a statement of 1500 characters or fewer.
               </p>
             }

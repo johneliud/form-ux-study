@@ -42,6 +42,7 @@ const SAMPLE_STATEMENT =
 
 @Component({
   selector: 'app-improved-ambiguous-submission-state',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './improved-ambiguous-submission-state.component.html',
 })

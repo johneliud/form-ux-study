@@ -40,6 +40,7 @@ const SAMPLE_STATEMENT =
 
 @Component({
   selector: 'app-improved-submission-error',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './improved-submission-error.component.html',
 })

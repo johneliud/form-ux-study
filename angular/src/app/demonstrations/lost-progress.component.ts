@@ -38,6 +38,7 @@ const SAMPLE_STATEMENT =
 
 @Component({
   selector: 'app-lost-progress',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './lost-progress.component.html',
 })

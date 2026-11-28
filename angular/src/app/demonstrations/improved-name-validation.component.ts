@@ -20,6 +20,7 @@ const nonWhitespaceValidator: ValidatorFn = (control: AbstractControl): Validati
 
 @Component({
   selector: 'app-improved-name-validation',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './improved-name-validation.component.html',
 })

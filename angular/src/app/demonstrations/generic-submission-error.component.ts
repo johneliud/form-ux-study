@@ -40,6 +40,7 @@ const SAMPLE_STATEMENT =
 
 @Component({
   selector: 'app-generic-submission-error',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './generic-submission-error.component.html',
 })

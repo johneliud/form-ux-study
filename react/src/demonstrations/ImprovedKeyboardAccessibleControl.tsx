@@ -20,12 +20,10 @@ function ImprovedKeyboardAccessibleControl() {
     <section
       id="improved-keyboard-accessible-control"
       aria-labelledby="improved-keyboard-accessible-control-heading"
-      className="mt-12 rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm sm:p-8"
+      className="demo-section demo-section--improved"
     >
-      <div className="max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-emerald-800 uppercase">
-          Improved UX demonstration 5
-        </p>
+      <div className="max-w-2xl">
+        <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 5</p>
         <h2
           id="improved-keyboard-accessible-control-heading"
           className="mt-2 text-2xl font-bold text-slate-950"
@@ -42,19 +40,13 @@ function ImprovedKeyboardAccessibleControl() {
           <strong className="font-semibold">Impact:</strong> keyboard-only and assistive-technology
           users can attach the required resume, so the application stays completable for them.
         </p>
-        <a
-          href="#keyboard-inaccessible-control"
-          className="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
+        <a href="#keyboard-inaccessible-control" className="demo-link mt-4">
           Compare the poor keyboard-inaccessible upload demonstration
         </a>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section
-          aria-labelledby="improved-keyboard-path-heading"
-          className="rounded-xl bg-slate-50 p-5"
-        >
+        <section aria-labelledby="improved-keyboard-path-heading" className="demo-panel">
           <h3 id="improved-keyboard-path-heading" className="text-lg font-bold text-slate-950">
             Keyboard path works
           </h3>
@@ -65,10 +57,7 @@ function ImprovedKeyboardAccessibleControl() {
           </p>
         </section>
 
-        <section
-          aria-labelledby="improved-pointer-path-heading"
-          className="rounded-xl bg-slate-50 p-5"
-        >
+        <section aria-labelledby="improved-pointer-path-heading" className="demo-panel">
           <h3 id="improved-pointer-path-heading" className="text-lg font-bold text-slate-950">
             Mouse and touch still work
           </h3>
@@ -82,20 +71,17 @@ function ImprovedKeyboardAccessibleControl() {
 
       <section
         aria-labelledby="improved-keyboard-upload-demo-heading"
-        className="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
+        className="demo-form-surface mt-8"
       >
         <h3 id="improved-keyboard-upload-demo-heading" className="text-lg font-bold text-slate-950">
           Resume upload
         </h3>
 
         <div className="mt-4">
-          <label
-            htmlFor="improved-keyboard-file-input"
-            className="block text-sm font-semibold text-slate-800"
-          >
+          <label htmlFor="improved-keyboard-file-input" className="form-label">
             Resume (required)
           </label>
-          <p id="improved-keyboard-upload-instructions" className="mt-1 text-sm text-slate-600">
+          <p id="improved-keyboard-upload-instructions" className="form-help">
             Choose the fictional PDF resume with the keyboard, mouse, or touch. Press Enter or Space
             to open the file chooser when the control has focus. PDF only, up to 5 MB.
           </p>
@@ -107,7 +93,7 @@ function ImprovedKeyboardAccessibleControl() {
             required
             aria-describedby="improved-keyboard-upload-instructions improved-keyboard-upload-result"
             onChange={handleFileChange}
-            className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
+            className="form-file-control mt-2"
           />
         </div>
 
@@ -125,7 +111,7 @@ function ImprovedKeyboardAccessibleControl() {
             id="improved-keyboard-demo-reset-button"
             type="button"
             onClick={resetDemonstration}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            className="button-secondary"
           >
             Reset demonstration
           </button>

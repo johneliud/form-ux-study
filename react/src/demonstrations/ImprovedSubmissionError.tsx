@@ -17,11 +17,9 @@ const ROLE_OPTIONS = [
 const EMAIL_PATTERN =
   /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
 
-const CONTROL_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20'
+const CONTROL_CLASS = 'form-control mt-2'
 
-const FILE_CONTROL_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700'
+const FILE_CONTROL_CLASS = 'form-file-control mt-2'
 
 const MAX_RESUME_SIZE = 5 * 1024 * 1024
 
@@ -135,7 +133,7 @@ function submitToMockService(): Promise<never> {
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return message ? (
-    <p id={id} className="mt-2 text-sm font-medium text-red-800">
+    <p id={id} className="form-error">
       {message}
     </p>
   ) : null
@@ -225,12 +223,10 @@ function ImprovedSubmissionError() {
     <section
       id="improved-submission-error"
       aria-labelledby="improved-submission-error-heading"
-      className="mt-12 rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm sm:p-8"
+      className="demo-section demo-section--improved"
     >
-      <div className="max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-emerald-800 uppercase">
-          Improved UX demonstration 3
-        </p>
+      <div className="max-w-2xl">
+        <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 3</p>
         <h2
           id="improved-submission-error-heading"
           className="mt-2 text-2xl font-bold text-slate-950"
@@ -246,19 +242,13 @@ function ImprovedSubmissionError() {
           <strong className="font-semibold">Impact:</strong> the applicant understands what happened
           and can recover without reconstructing a long application.
         </p>
-        <a
-          href="#generic-submission-error"
-          className="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
+        <a href="#generic-submission-error" className="demo-link mt-4">
           Compare the poor submission error demonstration
         </a>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section
-          aria-labelledby="improved-failure-sequence-heading"
-          className="rounded-xl bg-slate-50 p-5"
-        >
+        <section aria-labelledby="improved-failure-sequence-heading" className="demo-panel">
           <h3 id="improved-failure-sequence-heading" className="text-lg font-bold text-slate-950">
             Reproducible failure
           </h3>
@@ -282,10 +272,7 @@ function ImprovedSubmissionError() {
           </p>
         </section>
 
-        <section
-          aria-labelledby="improved-recovery-impact-heading"
-          className="rounded-xl bg-slate-50 p-5"
-        >
+        <section aria-labelledby="improved-recovery-impact-heading" className="demo-panel">
           <h3 id="improved-recovery-impact-heading" className="text-lg font-bold text-slate-950">
             Why this helps
           </h3>
@@ -298,10 +285,7 @@ function ImprovedSubmissionError() {
         </section>
       </div>
 
-      <section
-        aria-labelledby="improved-application-heading"
-        className="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
-      >
+      <section aria-labelledby="improved-application-heading" className="demo-form-surface mt-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h3 id="improved-application-heading" className="text-lg font-bold text-slate-950">
@@ -310,18 +294,10 @@ function ImprovedSubmissionError() {
             <p className="mt-2 text-sm text-slate-600">All fields in this section are required.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={fillSampleDetails}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
+            <button type="button" onClick={fillSampleDetails} className="button-secondary">
               Fill sample text details
             </button>
-            <button
-              type="button"
-              onClick={resetDemonstration}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
+            <button type="button" onClick={resetDemonstration} className="button-secondary">
               Reset demonstration
             </button>
           </div>
@@ -337,13 +313,10 @@ function ImprovedSubmissionError() {
             </h4>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="improved-full-name"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-full-name" className="form-label">
                   Full name (required)
                 </label>
-                <p id="improved-full-name-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-full-name-help" className="form-help">
                   Enter your full name as you would like it to appear on the application.
                 </p>
                 <input
@@ -368,13 +341,10 @@ function ImprovedSubmissionError() {
               </div>
 
               <div>
-                <label
-                  htmlFor="improved-email"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-email" className="form-label">
                   Email address (required)
                 </label>
-                <p id="improved-email-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-email-help" className="form-help">
                   Use an email address you can access.
                 </p>
                 <input
@@ -396,13 +366,10 @@ function ImprovedSubmissionError() {
               </div>
 
               <div>
-                <label
-                  htmlFor="improved-phone"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-phone" className="form-label">
                   Phone number (required)
                 </label>
-                <p id="improved-phone-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-phone-help" className="form-help">
                   Include at least 7 digits.
                 </p>
                 <input
@@ -424,13 +391,10 @@ function ImprovedSubmissionError() {
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="improved-location"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-location" className="form-label">
                   Location (required)
                 </label>
-                <p id="improved-location-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-location-help" className="form-help">
                   Enter your city and country, for example: Nairobi, Kenya.
                 </p>
                 <input
@@ -453,13 +417,10 @@ function ImprovedSubmissionError() {
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="improved-years-experience"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-years-experience" className="form-label">
                   Years of relevant experience (required)
                 </label>
-                <p id="improved-years-experience-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-years-experience-help" className="form-help">
                   Choose the range that best matches your relevant experience.
                 </p>
                 <select
@@ -507,13 +468,10 @@ function ImprovedSubmissionError() {
             </h4>
             <div className="mt-4 space-y-5">
               <div>
-                <label
-                  htmlFor="improved-role"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-role" className="form-label">
                   Role (required)
                 </label>
-                <p id="improved-role-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-role-help" className="form-help">
                   Choose the role you are applying for.
                 </p>
                 <select
@@ -542,13 +500,10 @@ function ImprovedSubmissionError() {
               </div>
 
               <div>
-                <label
-                  htmlFor="improved-resume"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-resume" className="form-label">
                   Resume (required)
                 </label>
-                <p id="improved-resume-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-resume-help" className="form-help">
                   PDF only, up to 5 MB.
                 </p>
                 <input
@@ -579,13 +534,10 @@ function ImprovedSubmissionError() {
               </div>
 
               <div>
-                <label
-                  htmlFor="improved-application-statement"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-application-statement" className="form-label">
                   Application statement (required)
                 </label>
-                <p id="improved-application-statement-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-application-statement-help" className="form-help">
                   Briefly describe your relevant experience. Maximum 1500 characters.
                 </p>
                 <textarea
@@ -642,7 +594,7 @@ function ImprovedSubmissionError() {
                 id="improved-submission-error-message"
                 role="alert"
                 tabIndex={-1}
-                className="mt-4 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900 focus:outline-none focus:ring-2 focus:ring-red-700"
+                className="mt-4 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900 "
               >
                 <p className="font-semibold">Submission failed.</p>{' '}
                 <p className="mt-1">
@@ -658,7 +610,7 @@ function ImprovedSubmissionError() {
               aria-describedby={
                 submissionStatus === 'error' ? 'improved-submission-error-message' : undefined
               }
-              className="mt-5 w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
+              className="button-primary mt-5 w-full sm:w-auto"
             >
               {submissionStatus === 'error'
                 ? 'Retry submission'

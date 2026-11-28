@@ -23,6 +23,7 @@ const nonWhitespaceValidator: ValidatorFn = (control: AbstractControl): Validati
 
 @Component({
   selector: 'app-improved-required-dropdown',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './improved-required-dropdown.component.html',
 })

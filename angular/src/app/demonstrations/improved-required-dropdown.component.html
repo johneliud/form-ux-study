@@ -1,12 +1,10 @@
 <section
   id="improved-required-dropdown"
   aria-labelledby="improved-required-dropdown-heading"
-  class="mt-12 rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm sm:p-8"
+  class="demo-section demo-section--improved"
 >
-  <div class="max-w-3xl">
-    <p class="text-sm font-semibold tracking-wide text-emerald-800 uppercase">
-      Improved UX demonstration 1
-    </p>
+  <div class="max-w-2xl">
+    <p class="demo-eyebrow text-emerald-800">Improved UX demonstration 1</p>
     <h2 id="improved-required-dropdown-heading" class="mt-2 text-2xl font-bold text-slate-950">
       Every role is available, with a truthful fallback
     </h2>
@@ -20,19 +18,13 @@
       leaving the field blank or choosing a misleading role, so the application can continue without
       compromising the candidate’s information.
     </p>
-    <a
-      href="#incomplete-role-dropdown"
-      class="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-    >
+    <a href="#incomplete-role-dropdown" class="demo-link mt-4">
       Compare the poor dropdown demonstration
     </a>
   </div>
 
   <div class="mt-8 grid gap-6 lg:grid-cols-2">
-    <section
-      aria-labelledby="improved-candidate-context-heading"
-      class="rounded-xl bg-slate-50 p-5"
-    >
+    <section aria-labelledby="improved-candidate-context-heading" class="demo-panel">
       <h3 id="improved-candidate-context-heading" class="text-lg font-bold text-slate-950">
         Candidate context
       </h3>
@@ -62,10 +54,7 @@
       </div>
     </section>
 
-    <section
-      aria-labelledby="improved-role-attempt-heading"
-      class="rounded-xl border border-slate-200 p-5"
-    >
+    <section aria-labelledby="improved-role-attempt-heading" class="demo-panel">
       <h3 id="improved-role-attempt-heading" class="text-lg font-bold text-slate-950">
         Role selection
       </h3>
@@ -75,13 +64,8 @@
 
       <form #roleFormElement [formGroup]="roleForm" (ngSubmit)="attemptSubmission()" novalidate>
         <div class="mt-5">
-          <label
-            for="improved-demonstration-role"
-            class="block text-sm font-semibold text-slate-800"
-          >
-            Role (required)
-          </label>
-          <p id="improved-demonstration-role-help" class="mt-1 text-sm text-slate-600">
+          <label for="improved-demonstration-role" class="form-label"> Role (required) </label>
+          <p id="improved-demonstration-role-help" class="form-help">
             Choose the role you are applying for.
           </p>
           <select
@@ -91,7 +75,7 @@
             aria-describedby="improved-demonstration-role-help improved-demonstration-role-error"
             [attr.aria-invalid]="roleControl.invalid && roleControl.touched ? 'true' : null"
             (change)="handleRoleChange()"
-            class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+            class="form-control mt-2"
           >
             <option value="" disabled>Select a role</option>
             @for (option of roleOptions; track option) {
@@ -99,24 +83,16 @@
             }
           </select>
           @if (roleControl.invalid && roleControl.touched) {
-            <p id="improved-demonstration-role-error" class="mt-2 text-sm font-medium text-red-800">
-              Select the role.
-            </p>
+            <p id="improved-demonstration-role-error" class="form-error">Select the role.</p>
           }
         </div>
 
         @if (roleControl.value === otherRole) {
           <div class="mt-5">
-            <label
-              for="improved-demonstration-alternative-role"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="improved-demonstration-alternative-role" class="form-label">
               Role not listed (required)
             </label>
-            <p
-              id="improved-demonstration-alternative-role-help"
-              class="mt-1 text-sm text-slate-600"
-            >
+            <p id="improved-demonstration-alternative-role-help" class="form-help">
               Enter the role you are applying for.
             </p>
             <input
@@ -128,23 +104,17 @@
               [attr.aria-invalid]="
                 alternativeRoleControl.invalid && alternativeRoleControl.touched ? 'true' : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (alternativeRoleControl.invalid && alternativeRoleControl.touched) {
-              <p
-                id="improved-demonstration-alternative-role-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="improved-demonstration-alternative-role-error" class="form-error">
                 Enter the role you are applying for.
               </p>
             }
           </div>
         }
 
-        <button
-          type="submit"
-          class="mt-6 w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 sm:w-auto"
-        >
+        <button type="submit" class="button-primary mt-6 w-full sm:w-auto">
           Submit application
         </button>
       </form>

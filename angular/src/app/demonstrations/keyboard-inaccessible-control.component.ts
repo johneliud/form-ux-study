@@ -2,6 +2,7 @@ import { Component, ElementRef, signal, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-keyboard-inaccessible-control',
+  host: { style: 'display: block' },
   templateUrl: './keyboard-inaccessible-control.component.html',
 })
 export class KeyboardInaccessibleControlComponent {

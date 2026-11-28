@@ -17,11 +17,9 @@ const ROLE_OPTIONS = [
 const EMAIL_PATTERN =
   /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
 
-const CONTROL_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20'
+const CONTROL_CLASS = 'form-control mt-2'
 
-const FILE_CONTROL_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700'
+const FILE_CONTROL_CLASS = 'form-file-control mt-2'
 
 const MAX_RESUME_SIZE = 5 * 1024 * 1024
 
@@ -135,7 +133,7 @@ function submitToMockService(): Promise<never> {
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return message ? (
-    <p id={id} className="mt-2 text-sm font-medium text-red-800">
+    <p id={id} className="form-error">
       {message}
     </p>
   ) : null
@@ -230,12 +228,10 @@ function GenericSubmissionError() {
     <section
       id="generic-submission-error"
       aria-labelledby="generic-submission-error-heading"
-      className="mt-12 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm sm:p-8"
+      className="demo-section border-slate-300"
     >
-      <div className="max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-amber-800 uppercase">
-          Poor UX demonstration 3
-        </p>
+      <div className="max-w-2xl">
+        <p className="demo-eyebrow text-amber-800">Poor UX demonstration 3</p>
         <h2
           id="generic-submission-error-heading"
           className="mt-2 text-2xl font-bold text-slate-950"
@@ -250,16 +246,13 @@ function GenericSubmissionError() {
           <strong className="font-semibold">Impact:</strong> the applicant must reconstruct a long
           application without knowing what failed or what to do next.
         </p>
-        <a
-          href="#baseline-application"
-          className="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
+        <a href="#baseline-application" className="demo-link mt-4">
           Return to the baseline form
         </a>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section aria-labelledby="failure-sequence-heading" className="rounded-xl bg-slate-50 p-5">
+        <section aria-labelledby="failure-sequence-heading" className="demo-panel">
           <h3 id="failure-sequence-heading" className="text-lg font-bold text-slate-950">
             Reproducible failure
           </h3>
@@ -283,7 +276,7 @@ function GenericSubmissionError() {
           </p>
         </section>
 
-        <section aria-labelledby="lost-input-impact-heading" className="rounded-xl bg-slate-50 p-5">
+        <section aria-labelledby="lost-input-impact-heading" className="demo-panel">
           <h3 id="lost-input-impact-heading" className="text-lg font-bold text-slate-950">
             Why this hurts
           </h3>
@@ -295,10 +288,7 @@ function GenericSubmissionError() {
         </section>
       </div>
 
-      <section
-        aria-labelledby="generic-application-heading"
-        className="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
-      >
+      <section aria-labelledby="generic-application-heading" className="demo-form-surface mt-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h3 id="generic-application-heading" className="text-lg font-bold text-slate-950">
@@ -307,18 +297,10 @@ function GenericSubmissionError() {
             <p className="mt-2 text-sm text-slate-600">All fields in this section are required.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={fillSampleDetails}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
+            <button type="button" onClick={fillSampleDetails} className="button-secondary">
               Fill sample text details
             </button>
-            <button
-              type="button"
-              onClick={resetDemonstration}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
+            <button type="button" onClick={resetDemonstration} className="button-secondary">
               Reset demonstration
             </button>
           </div>
@@ -329,7 +311,7 @@ function GenericSubmissionError() {
             ref={errorAlert}
             role="alert"
             tabIndex={-1}
-            className="mt-5 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900 focus:outline-none focus:ring-2 focus:ring-red-700"
+            className="mt-5 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900"
           >
             Something went wrong.
           </div>
@@ -345,13 +327,10 @@ function GenericSubmissionError() {
             </h4>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="generic-full-name"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="generic-full-name" className="form-label">
                   Full name (required)
                 </label>
-                <p id="generic-full-name-help" className="mt-1 text-sm text-slate-600">
+                <p id="generic-full-name-help" className="form-help">
                   Enter your full name as you would like it to appear on the application.
                 </p>
                 <input
@@ -376,13 +355,10 @@ function GenericSubmissionError() {
               </div>
 
               <div>
-                <label
-                  htmlFor="generic-email"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="generic-email" className="form-label">
                   Email address (required)
                 </label>
-                <p id="generic-email-help" className="mt-1 text-sm text-slate-600">
+                <p id="generic-email-help" className="form-help">
                   Use an email address you can access.
                 </p>
                 <input
@@ -404,13 +380,10 @@ function GenericSubmissionError() {
               </div>
 
               <div>
-                <label
-                  htmlFor="generic-phone"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="generic-phone" className="form-label">
                   Phone number (required)
                 </label>
-                <p id="generic-phone-help" className="mt-1 text-sm text-slate-600">
+                <p id="generic-phone-help" className="form-help">
                   Include at least 7 digits.
                 </p>
                 <input
@@ -432,13 +405,10 @@ function GenericSubmissionError() {
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="generic-location"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="generic-location" className="form-label">
                   Location (required)
                 </label>
-                <p id="generic-location-help" className="mt-1 text-sm text-slate-600">
+                <p id="generic-location-help" className="form-help">
                   Enter your city and country, for example: Nairobi, Kenya.
                 </p>
                 <input
@@ -461,13 +431,10 @@ function GenericSubmissionError() {
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="generic-years-experience"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="generic-years-experience" className="form-label">
                   Years of relevant experience (required)
                 </label>
-                <p id="generic-years-experience-help" className="mt-1 text-sm text-slate-600">
+                <p id="generic-years-experience-help" className="form-help">
                   Choose the range that best matches your relevant experience.
                 </p>
                 <select
@@ -515,13 +482,10 @@ function GenericSubmissionError() {
             </h4>
             <div className="mt-4 space-y-5">
               <div>
-                <label
-                  htmlFor="generic-role"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="generic-role" className="form-label">
                   Role (required)
                 </label>
-                <p id="generic-role-help" className="mt-1 text-sm text-slate-600">
+                <p id="generic-role-help" className="form-help">
                   Choose the role you are applying for.
                 </p>
                 <select
@@ -550,13 +514,10 @@ function GenericSubmissionError() {
               </div>
 
               <div>
-                <label
-                  htmlFor="generic-resume"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="generic-resume" className="form-label">
                   Resume (required)
                 </label>
-                <p id="generic-resume-help" className="mt-1 text-sm text-slate-600">
+                <p id="generic-resume-help" className="form-help">
                   PDF only, up to 5 MB.
                 </p>
                 <input
@@ -587,13 +548,10 @@ function GenericSubmissionError() {
               </div>
 
               <div>
-                <label
-                  htmlFor="generic-application-statement"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="generic-application-statement" className="form-label">
                   Application statement (required)
                 </label>
-                <p id="generic-application-statement-help" className="mt-1 text-sm text-slate-600">
+                <p id="generic-application-statement-help" className="form-help">
                   Briefly describe your relevant experience. Maximum 1500 characters.
                 </p>
                 <textarea
@@ -647,7 +605,7 @@ function GenericSubmissionError() {
             <button
               type="submit"
               disabled={submissionStatus === 'submitting'}
-              className="mt-5 w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
+              className="button-primary mt-5 w-full sm:w-auto"
             >
               {submissionStatus === 'submitting' ? 'Submitting…' : 'Submit application'}
             </button>

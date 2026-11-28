@@ -56,6 +56,7 @@ interface DraftValues {
 
 @Component({
   selector: 'app-improved-lost-progress',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './improved-lost-progress.component.html',
 })

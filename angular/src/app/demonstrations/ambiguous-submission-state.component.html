@@ -1,12 +1,10 @@
 <section
   id="ambiguous-submission-state"
   aria-labelledby="ambiguous-submission-state-heading"
-  class="mt-12 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm sm:p-8"
+  class="demo-section border-slate-300"
 >
-  <div class="max-w-3xl">
-    <p class="text-sm font-semibold tracking-wide text-amber-800 uppercase">
-      Poor UX demonstration 4
-    </p>
+  <div class="max-w-2xl">
+    <p class="demo-eyebrow text-amber-800">Poor UX demonstration 4</p>
     <h2 id="ambiguous-submission-state-heading" class="mt-2 text-2xl font-bold text-slate-950">
       Submission status stays ambiguous
     </h2>
@@ -20,16 +18,11 @@
       still processing or has finished, the applicant may become anxious and submit again, creating
       duplicate actions.
     </p>
-    <a
-      href="#baseline-application"
-      class="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-    >
-      Return to the baseline form
-    </a>
+    <a href="#baseline-application" class="demo-link mt-4"> Return to the baseline form </a>
   </div>
 
   <div class="mt-8 grid gap-6 lg:grid-cols-2">
-    <section aria-labelledby="ambiguous-interaction-heading" class="rounded-xl bg-slate-50 p-5">
+    <section aria-labelledby="ambiguous-interaction-heading" class="demo-panel">
       <h3 id="ambiguous-interaction-heading" class="text-lg font-bold text-slate-950">
         Reproducible interaction
       </h3>
@@ -55,7 +48,7 @@
       </p>
     </section>
 
-    <section aria-labelledby="ambiguous-impact-heading" class="rounded-xl bg-slate-50 p-5">
+    <section aria-labelledby="ambiguous-impact-heading" class="demo-panel">
       <h3 id="ambiguous-impact-heading" class="text-lg font-bold text-slate-950">Why this hurts</h3>
       <p class="mt-4 text-sm leading-6 text-slate-700">
         Silent submission feedback creates anxiety and uncertainty. Applicants may repeat work,
@@ -66,10 +59,7 @@
     </section>
   </div>
 
-  <section
-    aria-labelledby="ambiguous-application-heading"
-    class="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
-  >
+  <section aria-labelledby="ambiguous-application-heading" class="demo-form-surface mt-8">
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div>
         <h3 id="ambiguous-application-heading" class="text-lg font-bold text-slate-950">
@@ -78,18 +68,10 @@
         <p class="mt-2 text-sm text-slate-600">All fields in this section are required.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button
-          type="button"
-          (click)="fillSampleDetails()"
-          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
+        <button type="button" (click)="fillSampleDetails()" class="button-secondary">
           Fill sample text details
         </button>
-        <button
-          type="button"
-          (click)="resetDemonstration()"
-          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
+        <button type="button" (click)="resetDemonstration()" class="button-secondary">
           Reset demonstration
         </button>
       </div>
@@ -108,10 +90,8 @@
         </h4>
         <div class="mt-4 grid gap-5 sm:grid-cols-2">
           <div class="sm:col-span-2">
-            <label for="ambiguous-full-name" class="block text-sm font-semibold text-slate-800">
-              Full name (required)
-            </label>
-            <p id="ambiguous-full-name-help" class="mt-1 text-sm text-slate-600">
+            <label for="ambiguous-full-name" class="form-label"> Full name (required) </label>
+            <p id="ambiguous-full-name-help" class="form-help">
               Enter your full name as you would like it to appear on the application.
             </p>
             <input
@@ -128,24 +108,18 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (
               applicationForm.controls.fullName.invalid && applicationForm.controls.fullName.touched
             ) {
-              <p id="ambiguous-full-name-error" class="mt-2 text-sm font-medium text-red-800">
-                Enter your full name.
-              </p>
+              <p id="ambiguous-full-name-error" class="form-error">Enter your full name.</p>
             }
           </div>
 
           <div>
-            <label for="ambiguous-email" class="block text-sm font-semibold text-slate-800">
-              Email address (required)
-            </label>
-            <p id="ambiguous-email-help" class="mt-1 text-sm text-slate-600">
-              Use an email address you can access.
-            </p>
+            <label for="ambiguous-email" class="form-label"> Email address (required) </label>
+            <p id="ambiguous-email-help" class="form-help">Use an email address you can access.</p>
             <input
               id="ambiguous-email"
               type="email"
@@ -158,22 +132,16 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (applicationForm.controls.email.invalid && applicationForm.controls.email.touched) {
-              <p id="ambiguous-email-error" class="mt-2 text-sm font-medium text-red-800">
-                Enter a valid email address.
-              </p>
+              <p id="ambiguous-email-error" class="form-error">Enter a valid email address.</p>
             }
           </div>
 
           <div>
-            <label for="ambiguous-phone" class="block text-sm font-semibold text-slate-800">
-              Phone number (required)
-            </label>
-            <p id="ambiguous-phone-help" class="mt-1 text-sm text-slate-600">
-              Include at least 7 digits.
-            </p>
+            <label for="ambiguous-phone" class="form-label"> Phone number (required) </label>
+            <p id="ambiguous-phone-help" class="form-help">Include at least 7 digits.</p>
             <input
               id="ambiguous-phone"
               type="tel"
@@ -186,20 +154,18 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched) {
-              <p id="ambiguous-phone-error" class="mt-2 text-sm font-medium text-red-800">
+              <p id="ambiguous-phone-error" class="form-error">
                 Enter a phone number with at least 7 digits.
               </p>
             }
           </div>
 
           <div class="sm:col-span-2">
-            <label for="ambiguous-location" class="block text-sm font-semibold text-slate-800">
-              Location (required)
-            </label>
-            <p id="ambiguous-location-help" class="mt-1 text-sm text-slate-600">
+            <label for="ambiguous-location" class="form-label"> Location (required) </label>
+            <p id="ambiguous-location-help" class="form-help">
               Enter your city and country, for example: Nairobi, Kenya.
             </p>
             <input
@@ -214,25 +180,20 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             />
             @if (
               applicationForm.controls.location.invalid && applicationForm.controls.location.touched
             ) {
-              <p id="ambiguous-location-error" class="mt-2 text-sm font-medium text-red-800">
-                Enter your city and country.
-              </p>
+              <p id="ambiguous-location-error" class="form-error">Enter your city and country.</p>
             }
           </div>
 
           <div class="sm:col-span-2">
-            <label
-              for="ambiguous-years-experience"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="ambiguous-years-experience" class="form-label">
               Years of relevant experience (required)
             </label>
-            <p id="ambiguous-years-experience-help" class="mt-1 text-sm text-slate-600">
+            <p id="ambiguous-years-experience-help" class="form-help">
               Choose the range that best matches your relevant experience.
             </p>
             <select
@@ -246,7 +207,7 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             >
               <option value="" disabled>Select your experience</option>
               @for (option of experienceOptions; track option) {
@@ -257,10 +218,7 @@
               applicationForm.controls.yearsExperience.invalid &&
               applicationForm.controls.yearsExperience.touched
             ) {
-              <p
-                id="ambiguous-years-experience-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="ambiguous-years-experience-error" class="form-error">
                 Select your years of relevant experience.
               </p>
             }
@@ -277,12 +235,8 @@
         </h4>
         <div class="mt-4 space-y-5">
           <div>
-            <label for="ambiguous-role" class="block text-sm font-semibold text-slate-800">
-              Role (required)
-            </label>
-            <p id="ambiguous-role-help" class="mt-1 text-sm text-slate-600">
-              Choose the role you are applying for.
-            </p>
+            <label for="ambiguous-role" class="form-label"> Role (required) </label>
+            <p id="ambiguous-role-help" class="form-help">Choose the role you are applying for.</p>
             <select
               id="ambiguous-role"
               formControlName="role"
@@ -293,7 +247,7 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2"
             >
               <option value="" disabled>Select a role</option>
               @for (option of roleOptions; track option) {
@@ -301,19 +255,13 @@
               }
             </select>
             @if (applicationForm.controls.role.invalid && applicationForm.controls.role.touched) {
-              <p id="ambiguous-role-error" class="mt-2 text-sm font-medium text-red-800">
-                Select the role.
-              </p>
+              <p id="ambiguous-role-error" class="form-error">Select the role.</p>
             }
           </div>
 
           <div>
-            <label for="ambiguous-resume" class="block text-sm font-semibold text-slate-800">
-              Resume (required)
-            </label>
-            <p id="ambiguous-resume-help" class="mt-1 text-sm text-slate-600">
-              PDF only, up to 5 MB.
-            </p>
+            <label for="ambiguous-resume" class="form-label"> Resume (required) </label>
+            <p id="ambiguous-resume-help" class="form-help">PDF only, up to 5 MB.</p>
             <input
               #ambiguousResume
               id="ambiguous-resume"
@@ -323,7 +271,7 @@
               aria-describedby="ambiguous-resume-help ambiguous-resume-error ambiguous-resume-name"
               [attr.aria-invalid]="resumeError() ? 'true' : null"
               (change)="handleResumeChange($event)"
-              class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700"
+              class="form-file-control mt-2"
             />
             @if (resumeName()) {
               <p id="ambiguous-resume-name" class="mt-2 text-sm text-slate-700">
@@ -333,20 +281,17 @@
               <span id="ambiguous-resume-name" class="sr-only">No resume selected</span>
             }
             @if (resumeError()) {
-              <p id="ambiguous-resume-error" class="mt-2 text-sm font-medium text-red-800">
+              <p id="ambiguous-resume-error" class="form-error">
                 {{ resumeError() }}
               </p>
             }
           </div>
 
           <div>
-            <label
-              for="ambiguous-application-statement"
-              class="block text-sm font-semibold text-slate-800"
-            >
+            <label for="ambiguous-application-statement" class="form-label">
               Application statement (required)
             </label>
-            <p id="ambiguous-application-statement-help" class="mt-1 text-sm text-slate-600">
+            <p id="ambiguous-application-statement-help" class="form-help">
               Briefly describe your relevant experience. Maximum 1500 characters.
             </p>
             <textarea
@@ -362,16 +307,13 @@
                   ? 'true'
                   : null
               "
-              class="mt-2 block w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
+              class="form-control mt-2 resize-y"
             ></textarea>
             @if (
               applicationForm.controls.applicationStatement.invalid &&
               applicationForm.controls.applicationStatement.touched
             ) {
-              <p
-                id="ambiguous-application-statement-error"
-                class="mt-2 text-sm font-medium text-red-800"
-              >
+              <p id="ambiguous-application-statement-error" class="form-error">
                 Enter a statement of 1500 characters or fewer.
               </p>
             }
@@ -390,10 +332,7 @@
           Review your details, then submit the fictional application.
         </p>
 
-        <button
-          type="submit"
-          class="mt-5 w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 sm:w-auto"
-        >
+        <button type="submit" class="button-primary mt-5 w-full sm:w-auto">
           Submit application
         </button>
       </section>

@@ -1,92 +1,165 @@
 <main
   id="baseline-application"
-  class="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 lg:px-8"
+  class="min-h-dvh bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 sm:py-14 lg:px-8"
 >
-  <div class="mx-auto max-w-3xl">
-    <header class="mb-8">
-      <p class="text-sm font-semibold tracking-wide text-teal-700 uppercase">Alderbrook Labs</p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-        Job application
-      </h1>
-      <p class="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+  <div class="mx-auto w-full max-w-4xl space-y-10">
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p class="text-sm font-semibold tracking-widest text-teal-700 uppercase">Alderbrook Labs</p>
+        <span
+          class="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800"
+        >
+          Interactive UX study
+        </span>
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Job application</h1>
+      <p class="max-w-[65ch] text-base leading-7 text-slate-600">
         Apply for a software engineering role at our fictional company. All information entered in
         this study remains in your browser.
       </p>
-      <nav aria-label="Demonstrations" class="mt-5 space-y-2">
-        <a
-          href="#incomplete-role-dropdown"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try demonstration 1: incomplete required role list
-        </a>
-        <a
-          href="#improved-required-dropdown"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try improved demonstration 1: truthful required role list
-        </a>
-        <a
-          href="#restrictive-name-validation"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try demonstration 2: restrictive name validation
-        </a>
-        <a
-          href="#improved-name-validation"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try improved demonstration 2: flexible name validation
-        </a>
-        <a
-          href="#generic-submission-error"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try demonstration 3: generic submission error and lost input
-        </a>
-        <a
-          href="#improved-submission-error"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try improved demonstration 3: recoverable submission error
-        </a>
-        <a
-          href="#ambiguous-submission-state"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try demonstration 4: ambiguous submission state
-        </a>
-        <a
-          href="#improved-ambiguous-submission-state"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try improved demonstration 4: clear submission status
-        </a>
-        <a
-          href="#keyboard-inaccessible-control"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try demonstration 5: keyboard-inaccessible resume upload
-        </a>
-        <a
-          href="#improved-keyboard-accessible-control"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try improved demonstration 5: keyboard-operable resume upload
-        </a>
-        <a
-          href="#lost-progress"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try demonstration 6: lost application progress
-        </a>
-        <a
-          href="#improved-lost-progress"
-          class="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
-          Try improved demonstration 6: recoverable application progress
-        </a>
-      </nav>
+      <p class="max-w-[65ch] text-sm leading-6 text-slate-500">
+        This page holds six form UX demonstrations. Each problem appears twice: once in a version
+        that gets in the applicant's way, and once in a version that does not. Nothing here reaches
+        a real employer.
+      </p>
     </header>
+
+    <nav aria-labelledby="demonstrations-heading" class="surface-card p-6 sm:p-8">
+      <div class="max-w-2xl">
+        <h2 id="demonstrations-heading" class="text-lg font-bold text-slate-950">Demonstrations</h2>
+        <p class="mt-1 text-sm leading-6 text-slate-600">
+          Jump to any demonstration below. Each group pairs the problem with the improved version.
+        </p>
+      </div>
+
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Demonstration 1
+          </p>
+          <h3 class="mt-1 text-sm font-bold text-slate-950">Required role list</h3>
+          <ul class="mt-3 space-y-1">
+            <li>
+              <a href="#incomplete-role-dropdown" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--poor">Poor</span>
+                <span>Try the incomplete required role list</span>
+              </a>
+            </li>
+            <li>
+              <a href="#improved-required-dropdown" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--improved">Improved</span>
+                <span>Try the truthful required role list</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Demonstration 2
+          </p>
+          <h3 class="mt-1 text-sm font-bold text-slate-950">Name validation</h3>
+          <ul class="mt-3 space-y-1">
+            <li>
+              <a href="#restrictive-name-validation" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--poor">Poor</span>
+                <span>Try the restrictive name validation</span>
+              </a>
+            </li>
+            <li>
+              <a href="#improved-name-validation" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--improved">Improved</span>
+                <span>Try the flexible name validation</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Demonstration 3
+          </p>
+          <h3 class="mt-1 text-sm font-bold text-slate-950">Submission error</h3>
+          <ul class="mt-3 space-y-1">
+            <li>
+              <a href="#generic-submission-error" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--poor">Poor</span>
+                <span>Try the generic submission error and lost input</span>
+              </a>
+            </li>
+            <li>
+              <a href="#improved-submission-error" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--improved">Improved</span>
+                <span>Try the recoverable submission error</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Demonstration 4
+          </p>
+          <h3 class="mt-1 text-sm font-bold text-slate-950">Submission status</h3>
+          <ul class="mt-3 space-y-1">
+            <li>
+              <a href="#ambiguous-submission-state" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--poor">Poor</span>
+                <span>Try the ambiguous submission state</span>
+              </a>
+            </li>
+            <li>
+              <a href="#improved-ambiguous-submission-state" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--improved">Improved</span>
+                <span>Try the clear submission status</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Demonstration 5
+          </p>
+          <h3 class="mt-1 text-sm font-bold text-slate-950">Resume upload</h3>
+          <ul class="mt-3 space-y-1">
+            <li>
+              <a href="#keyboard-inaccessible-control" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--poor">Poor</span>
+                <span>Try the keyboard-inaccessible resume upload</span>
+              </a>
+            </li>
+            <li>
+              <a href="#improved-keyboard-accessible-control" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--improved">Improved</span>
+                <span>Try the keyboard-operable resume upload</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Demonstration 6
+          </p>
+          <h3 class="mt-1 text-sm font-bold text-slate-950">Application progress</h3>
+          <ul class="mt-3 space-y-1">
+            <li>
+              <a href="#lost-progress" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--poor">Poor</span>
+                <span>Try the lost application progress</span>
+              </a>
+            </li>
+            <li>
+              <a href="#improved-lost-progress" class="demo-nav-link">
+                <span class="demo-nav-badge demo-nav-badge--improved">Improved</span>
+                <span>Try the recoverable application progress</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
 
     @if (submissionStatus() === 'success') {
       <section
@@ -121,325 +194,320 @@
         </div>
       </section>
     } @else {
-      <form
-        #applicationFormElement
-        [formGroup]="applicationForm"
-        (ngSubmit)="submitApplication()"
-        novalidate
-        class="space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      <section
+        id="baseline-form"
+        aria-labelledby="baseline-form-heading"
+        class="surface-card overflow-hidden"
       >
-        @if (submissionStatus() === 'error') {
-          <div role="alert" class="rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">
-            {{ submissionError() }}
-          </div>
-        }
+        <div class="border-b border-slate-200 bg-slate-50 px-6 py-5 sm:px-8">
+          <h2 id="baseline-form-heading" class="text-lg font-bold text-slate-950">
+            Application form
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">All fields in this form are required.</p>
+        </div>
 
-        <section aria-labelledby="candidate-details-heading" class="space-y-6">
-          <div>
-            <h2 id="candidate-details-heading" class="text-xl font-bold text-slate-950">
-              Candidate details
-            </h2>
-            <p class="mt-1 text-sm text-slate-600">All fields in this section are required.</p>
-          </div>
-
-          <div class="grid gap-6 sm:grid-cols-2">
-            <div class="sm:col-span-2">
-              <label for="full-name" class="block text-sm font-semibold text-slate-800">
-                Full name (required)
-              </label>
-              <p id="full-name-help" class="mt-1 text-sm text-slate-600">
-                Enter your full name as you would like it to appear on the application.
-              </p>
-              <input
-                id="full-name"
-                type="text"
-                formControlName="fullName"
-                required
-                autocomplete="name"
-                aria-describedby="full-name-help full-name-error"
-                [attr.aria-invalid]="
-                  applicationForm.controls.fullName.invalid &&
-                  applicationForm.controls.fullName.touched
-                    ? 'true'
-                    : null
-                "
-                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
-              />
-              @if (
-                applicationForm.controls.fullName.invalid &&
-                applicationForm.controls.fullName.touched
-              ) {
-                <p id="full-name-error" class="mt-2 text-sm font-medium text-red-800">
-                  Enter your full name.
-                </p>
-              }
-            </div>
-
-            <div>
-              <label for="email" class="block text-sm font-semibold text-slate-800">
-                Email address (required)
-              </label>
-              <p id="email-help" class="mt-1 text-sm text-slate-600">
-                Use an email address you can access.
-              </p>
-              <input
-                id="email"
-                type="email"
-                formControlName="email"
-                required
-                autocomplete="email"
-                aria-describedby="email-help email-error"
-                [attr.aria-invalid]="
-                  applicationForm.controls.email.invalid && applicationForm.controls.email.touched
-                    ? 'true'
-                    : null
-                "
-                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
-              />
-              @if (
-                applicationForm.controls.email.invalid && applicationForm.controls.email.touched
-              ) {
-                <p id="email-error" class="mt-2 text-sm font-medium text-red-800">
-                  Enter a valid email address.
-                </p>
-              }
-            </div>
-
-            <div>
-              <label for="phone" class="block text-sm font-semibold text-slate-800">
-                Phone number (required)
-              </label>
-              <p id="phone-help" class="mt-1 text-sm text-slate-600">Include at least 7 digits.</p>
-              <input
-                id="phone"
-                type="tel"
-                formControlName="phone"
-                required
-                autocomplete="tel"
-                aria-describedby="phone-help phone-error"
-                [attr.aria-invalid]="
-                  applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched
-                    ? 'true'
-                    : null
-                "
-                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
-              />
-              @if (
-                applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched
-              ) {
-                <p id="phone-error" class="mt-2 text-sm font-medium text-red-800">
-                  Enter a phone number with at least 7 digits.
-                </p>
-              }
-            </div>
-
-            <div class="sm:col-span-2">
-              <label for="location" class="block text-sm font-semibold text-slate-800">
-                Location (required)
-              </label>
-              <p id="location-help" class="mt-1 text-sm text-slate-600">
-                Enter your city and country, for example: Nairobi, Kenya.
-              </p>
-              <input
-                id="location"
-                type="text"
-                formControlName="location"
-                required
-                aria-describedby="location-help location-error"
-                [attr.aria-invalid]="
-                  applicationForm.controls.location.invalid &&
-                  applicationForm.controls.location.touched
-                    ? 'true'
-                    : null
-                "
-                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
-              />
-              @if (
-                applicationForm.controls.location.invalid &&
-                applicationForm.controls.location.touched
-              ) {
-                <p id="location-error" class="mt-2 text-sm font-medium text-red-800">
-                  Enter your city and country.
-                </p>
-              }
-            </div>
-
-            <div class="sm:col-span-2">
-              <label for="years-experience" class="block text-sm font-semibold text-slate-800">
-                Years of relevant experience (required)
-              </label>
-              <p id="years-experience-help" class="mt-1 text-sm text-slate-600">
-                Choose the range that best matches your relevant experience.
-              </p>
-              <select
-                id="years-experience"
-                formControlName="yearsExperience"
-                required
-                aria-describedby="years-experience-help years-experience-error"
-                [attr.aria-invalid]="
-                  applicationForm.controls.yearsExperience.invalid &&
-                  applicationForm.controls.yearsExperience.touched
-                    ? 'true'
-                    : null
-                "
-                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
-              >
-                <option value="" disabled>Select your experience</option>
-                @for (option of experienceOptions; track option) {
-                  <option [value]="option">{{ option }}</option>
-                }
-              </select>
-              @if (
-                applicationForm.controls.yearsExperience.invalid &&
-                applicationForm.controls.yearsExperience.touched
-              ) {
-                <p id="years-experience-error" class="mt-2 text-sm font-medium text-red-800">
-                  Select your years of relevant experience.
-                </p>
-              }
-            </div>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="role-application-heading"
-          class="space-y-6 border-t border-slate-200 pt-8"
+        <form
+          #applicationFormElement
+          [formGroup]="applicationForm"
+          (ngSubmit)="submitApplication()"
+          novalidate
+          class="space-y-10 px-6 py-6 sm:px-8 sm:py-8"
         >
-          <div>
-            <h2 id="role-application-heading" class="text-xl font-bold text-slate-950">
-              Role and application
-            </h2>
-            <p class="mt-1 text-sm text-slate-600">All fields in this section are required.</p>
-          </div>
-
-          <div class="space-y-6">
-            <div>
-              <label for="role" class="block text-sm font-semibold text-slate-800"
-                >Role (required)</label
-              >
-              <p id="role-help" class="mt-1 text-sm text-slate-600">
-                Choose the role you are applying for.
-              </p>
-              <select
-                id="role"
-                formControlName="role"
-                required
-                aria-describedby="role-help role-error"
-                [attr.aria-invalid]="
-                  applicationForm.controls.role.invalid && applicationForm.controls.role.touched
-                    ? 'true'
-                    : null
-                "
-                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
-              >
-                <option value="" disabled>Select a role</option>
-                @for (option of roleOptions; track option) {
-                  <option [value]="option">{{ option }}</option>
-                }
-              </select>
-              @if (applicationForm.controls.role.invalid && applicationForm.controls.role.touched) {
-                <p id="role-error" class="mt-2 text-sm font-medium text-red-800">
-                  Select the role.
-                </p>
-              }
+          @if (submissionStatus() === 'error') {
+            <div role="alert" class="rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">
+              {{ submissionError() }}
             </div>
-
-            <div>
-              <label for="resume" class="block text-sm font-semibold text-slate-800"
-                >Resume (required)</label
-              >
-              <p id="resume-help" class="mt-1 text-sm text-slate-600">PDF only, up to 5 MB.</p>
-              <input
-                id="resume"
-                type="file"
-                formControlName="resume"
-                required
-                accept=".pdf,application/pdf"
-                aria-describedby="resume-help resume-error"
-                [attr.aria-invalid]="
-                  applicationForm.controls.resume.invalid && applicationForm.controls.resume.touched
-                    ? 'true'
-                    : null
-                "
-                class="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700"
-              />
-              @if (
-                applicationForm.controls.resume.invalid && applicationForm.controls.resume.touched
-              ) {
-                <p id="resume-error" class="mt-2 text-sm font-medium text-red-800">
-                  @if (applicationForm.controls.resume.errors?.['fileType']) {
-                    Choose a PDF resume.
-                  } @else if (applicationForm.controls.resume.errors?.['fileSize']) {
-                    Choose a resume no larger than 5 MB.
-                  } @else {
-                    Choose a resume to continue.
-                  }
-                </p>
-              }
-            </div>
-
-            <div>
-              <label for="application-statement" class="block text-sm font-semibold text-slate-800">
-                Application statement (required)
-              </label>
-              <p id="application-statement-help" class="mt-1 text-sm text-slate-600">
-                Briefly describe your relevant experience. Maximum 1500 characters.
-              </p>
-              <textarea
-                id="application-statement"
-                formControlName="applicationStatement"
-                required
-                maxlength="1500"
-                rows="7"
-                aria-describedby="application-statement-help application-statement-error"
-                [attr.aria-invalid]="
-                  applicationForm.controls.applicationStatement.invalid &&
-                  applicationForm.controls.applicationStatement.touched
-                    ? 'true'
-                    : null
-                "
-                class="mt-2 block w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20"
-              ></textarea>
-              @if (
-                applicationForm.controls.applicationStatement.invalid &&
-                applicationForm.controls.applicationStatement.touched
-              ) {
-                <p id="application-statement-error" class="mt-2 text-sm font-medium text-red-800">
-                  Enter a statement of 1500 characters or fewer.
-                </p>
-              }
-            </div>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="review-submission-heading"
-          class="space-y-5 border-t border-slate-200 pt-8"
-        >
-          <div>
-            <h2 id="review-submission-heading" class="text-xl font-bold text-slate-950">
-              Review and submission
-            </h2>
-            <p class="mt-1 text-sm text-slate-600">
-              Review your details, then submit the fictional application.
-            </p>
-          </div>
-
-          @if (submissionStatus() === 'submitting') {
-            <p role="status" class="rounded-lg bg-teal-50 p-4 font-medium text-teal-900">
-              Submitting your application…
-            </p>
           }
 
-          <button
-            type="submit"
-            [disabled]="submissionStatus() === 'submitting'"
-            class="w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
+          <section aria-labelledby="candidate-details-heading" class="space-y-6">
+            <div>
+              <h3 id="candidate-details-heading" class="text-xl font-bold text-slate-950">
+                Candidate details
+              </h3>
+              <p class="mt-1 text-sm text-slate-600">All fields in this section are required.</p>
+            </div>
+
+            <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="full-name" class="form-label">Full name (required)</label>
+                <p id="full-name-help" class="form-help">
+                  Enter your full name as you would like it to appear on the application.
+                </p>
+                <input
+                  id="full-name"
+                  type="text"
+                  formControlName="fullName"
+                  required
+                  autocomplete="name"
+                  aria-describedby="full-name-help full-name-error"
+                  [attr.aria-invalid]="
+                    applicationForm.controls.fullName.invalid &&
+                    applicationForm.controls.fullName.touched
+                      ? 'true'
+                      : null
+                  "
+                  class="form-control mt-2"
+                />
+                @if (
+                  applicationForm.controls.fullName.invalid &&
+                  applicationForm.controls.fullName.touched
+                ) {
+                  <p id="full-name-error" class="form-error">Enter your full name.</p>
+                }
+              </div>
+
+              <div>
+                <label for="email" class="form-label">Email address (required)</label>
+                <p id="email-help" class="form-help">Use an email address you can access.</p>
+                <input
+                  id="email"
+                  type="email"
+                  formControlName="email"
+                  required
+                  autocomplete="email"
+                  aria-describedby="email-help email-error"
+                  [attr.aria-invalid]="
+                    applicationForm.controls.email.invalid && applicationForm.controls.email.touched
+                      ? 'true'
+                      : null
+                  "
+                  class="form-control mt-2"
+                />
+                @if (
+                  applicationForm.controls.email.invalid && applicationForm.controls.email.touched
+                ) {
+                  <p id="email-error" class="form-error">Enter a valid email address.</p>
+                }
+              </div>
+
+              <div>
+                <label for="phone" class="form-label">Phone number (required)</label>
+                <p id="phone-help" class="form-help">Include at least 7 digits.</p>
+                <input
+                  id="phone"
+                  type="tel"
+                  formControlName="phone"
+                  required
+                  autocomplete="tel"
+                  aria-describedby="phone-help phone-error"
+                  [attr.aria-invalid]="
+                    applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched
+                      ? 'true'
+                      : null
+                  "
+                  class="form-control mt-2"
+                />
+                @if (
+                  applicationForm.controls.phone.invalid && applicationForm.controls.phone.touched
+                ) {
+                  <p id="phone-error" class="form-error">
+                    Enter a phone number with at least 7 digits.
+                  </p>
+                }
+              </div>
+
+              <div>
+                <label for="location" class="form-label">Location (required)</label>
+                <p id="location-help" class="form-help">
+                  Enter your city and country, for example: Nairobi, Kenya.
+                </p>
+                <input
+                  id="location"
+                  type="text"
+                  formControlName="location"
+                  required
+                  aria-describedby="location-help location-error"
+                  [attr.aria-invalid]="
+                    applicationForm.controls.location.invalid &&
+                    applicationForm.controls.location.touched
+                      ? 'true'
+                      : null
+                  "
+                  class="form-control mt-2"
+                />
+                @if (
+                  applicationForm.controls.location.invalid &&
+                  applicationForm.controls.location.touched
+                ) {
+                  <p id="location-error" class="form-error">Enter your city and country.</p>
+                }
+              </div>
+
+              <div>
+                <label for="years-experience" class="form-label">
+                  Years of relevant experience (required)
+                </label>
+                <p id="years-experience-help" class="form-help">
+                  Choose the range that best matches your relevant experience.
+                </p>
+                <select
+                  id="years-experience"
+                  formControlName="yearsExperience"
+                  required
+                  aria-describedby="years-experience-help years-experience-error"
+                  [attr.aria-invalid]="
+                    applicationForm.controls.yearsExperience.invalid &&
+                    applicationForm.controls.yearsExperience.touched
+                      ? 'true'
+                      : null
+                  "
+                  class="form-control mt-2"
+                >
+                  <option value="" disabled>Select your experience</option>
+                  @for (option of experienceOptions; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
+                </select>
+                @if (
+                  applicationForm.controls.yearsExperience.invalid &&
+                  applicationForm.controls.yearsExperience.touched
+                ) {
+                  <p id="years-experience-error" class="form-error">
+                    Select your years of relevant experience.
+                  </p>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="role-application-heading"
+            class="space-y-6 border-t border-slate-200 pt-8"
           >
-            {{ submissionStatus() === 'submitting' ? 'Submitting…' : 'Submit application' }}
-          </button>
-        </section>
-      </form>
+            <div>
+              <h3 id="role-application-heading" class="text-xl font-bold text-slate-950">
+                Role and application
+              </h3>
+              <p class="mt-1 text-sm text-slate-600">All fields in this section are required.</p>
+            </div>
+
+            <div class="space-y-6">
+              <div>
+                <label for="role" class="form-label">Role (required)</label>
+                <p id="role-help" class="form-help">Choose the role you are applying for.</p>
+                <select
+                  id="role"
+                  formControlName="role"
+                  required
+                  aria-describedby="role-help role-error"
+                  [attr.aria-invalid]="
+                    applicationForm.controls.role.invalid && applicationForm.controls.role.touched
+                      ? 'true'
+                      : null
+                  "
+                  class="form-control mt-2"
+                >
+                  <option value="" disabled>Select a role</option>
+                  @for (option of roleOptions; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
+                </select>
+                @if (
+                  applicationForm.controls.role.invalid && applicationForm.controls.role.touched
+                ) {
+                  <p id="role-error" class="form-error">Select the role.</p>
+                }
+              </div>
+
+              <div>
+                <label for="resume" class="form-label">Resume (required)</label>
+                <p id="resume-help" class="form-help">PDF only, up to 5 MB.</p>
+                <input
+                  id="resume"
+                  type="file"
+                  formControlName="resume"
+                  required
+                  accept=".pdf,application/pdf"
+                  aria-describedby="resume-help resume-error"
+                  [attr.aria-invalid]="
+                    applicationForm.controls.resume.invalid &&
+                    applicationForm.controls.resume.touched
+                      ? 'true'
+                      : null
+                  "
+                  class="form-file-control mt-2"
+                />
+                @if (
+                  applicationForm.controls.resume.invalid && applicationForm.controls.resume.touched
+                ) {
+                  <p id="resume-error" class="form-error">
+                    @if (applicationForm.controls.resume.errors?.['fileType']) {
+                      Choose a PDF resume.
+                    } @else if (applicationForm.controls.resume.errors?.['fileSize']) {
+                      Choose a resume no larger than 5 MB.
+                    } @else {
+                      Choose a resume to continue.
+                    }
+                  </p>
+                }
+              </div>
+
+              <div>
+                <label for="application-statement" class="form-label">
+                  Application statement (required)
+                </label>
+                <p id="application-statement-help" class="form-help">
+                  Briefly describe your relevant experience. Maximum 1500 characters.
+                </p>
+                <textarea
+                  id="application-statement"
+                  formControlName="applicationStatement"
+                  required
+                  maxlength="1500"
+                  rows="7"
+                  aria-describedby="application-statement-help application-statement-error"
+                  [attr.aria-invalid]="
+                    applicationForm.controls.applicationStatement.invalid &&
+                    applicationForm.controls.applicationStatement.touched
+                      ? 'true'
+                      : null
+                  "
+                  class="form-control mt-2 resize-y"
+                ></textarea>
+                @if (
+                  applicationForm.controls.applicationStatement.invalid &&
+                  applicationForm.controls.applicationStatement.touched
+                ) {
+                  <p id="application-statement-error" class="form-error">
+                    Enter a statement of 1500 characters or fewer.
+                  </p>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="review-submission-heading"
+            class="space-y-5 border-t border-slate-200 pt-8"
+          >
+            <div>
+              <h3 id="review-submission-heading" class="text-xl font-bold text-slate-950">
+                Review and submission
+              </h3>
+              <p class="mt-2 text-sm text-slate-600">
+                Review your details, then submit the fictional application.
+              </p>
+            </div>
+
+            @if (submissionStatus() === 'submitting') {
+              <p
+                role="status"
+                class="rounded-lg border border-teal-200 bg-teal-50 p-4 font-medium text-teal-900"
+              >
+                Submitting your application…
+              </p>
+            }
+
+            <button
+              type="submit"
+              [disabled]="submissionStatus() === 'submitting'"
+              class="button-primary w-full sm:w-auto"
+            >
+              {{ submissionStatus() === 'submitting' ? 'Submitting…' : 'Submit application' }}
+            </button>
+          </section>
+        </form>
+      </section>
     }
 
     <app-incomplete-required-dropdown />

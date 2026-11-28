@@ -25,12 +25,10 @@ function KeyboardInaccessibleControl() {
     <section
       id="keyboard-inaccessible-control"
       aria-labelledby="keyboard-inaccessible-control-heading"
-      className="mt-12 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm sm:p-8"
+      className="demo-section border-slate-300"
     >
-      <div className="max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-amber-800 uppercase">
-          Poor UX demonstration 5
-        </p>
+      <div className="max-w-2xl">
+        <p className="demo-eyebrow text-amber-800">Poor UX demonstration 5</p>
         <h2
           id="keyboard-inaccessible-control-heading"
           className="mt-2 text-2xl font-bold text-slate-950"
@@ -47,16 +45,13 @@ function KeyboardInaccessibleControl() {
           assistive-technology users cannot attach the required resume, making the application
           impossible to complete for them.
         </p>
-        <a
-          href="#baseline-application"
-          className="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
+        <a href="#baseline-application" className="demo-link mt-4">
           Return to the baseline form
         </a>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section aria-labelledby="mouse-upload-heading" className="rounded-xl bg-slate-50 p-5">
+        <section aria-labelledby="mouse-upload-heading" className="demo-panel">
           <h3 id="mouse-upload-heading" className="text-lg font-bold text-slate-950">
             Mouse path works
           </h3>
@@ -66,7 +61,7 @@ function KeyboardInaccessibleControl() {
           </p>
         </section>
 
-        <section aria-labelledby="keyboard-upload-heading" className="rounded-xl bg-slate-50 p-5">
+        <section aria-labelledby="keyboard-upload-heading" className="demo-panel">
           <h3 id="keyboard-upload-heading" className="text-lg font-bold text-slate-950">
             Keyboard path fails
           </h3>
@@ -78,17 +73,14 @@ function KeyboardInaccessibleControl() {
         </section>
       </div>
 
-      <section
-        aria-labelledby="keyboard-upload-demo-heading"
-        className="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
-      >
+      <section aria-labelledby="keyboard-upload-demo-heading" className="demo-form-surface mt-8">
         <h3 id="keyboard-upload-demo-heading" className="text-lg font-bold text-slate-950">
           Resume upload
         </h3>
         <p id="keyboard-upload-label" className="mt-2 text-sm font-semibold text-slate-800">
           Resume (required)
         </p>
-        <p id="keyboard-upload-instructions" className="mt-1 text-sm text-slate-600">
+        <p id="keyboard-upload-instructions" className="form-help">
           Click the upload area to choose the fictional PDF resume.
         </p>
 
@@ -124,7 +116,7 @@ function KeyboardInaccessibleControl() {
             id="keyboard-demo-reset-button"
             type="button"
             onClick={resetDemonstration}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+            className="button-secondary"
           >
             Reset demonstration
           </button>

@@ -66,7 +66,7 @@ describe('ImprovedKeyboardAccessibleControlComponent', () => {
     expect(input.getAttribute('aria-hidden')).toBeNull();
     expect(input.getAttribute('tabindex')).toBeNull();
     expect(input.tabIndex).toBe(0);
-    expect(input.className).toContain('focus-visible:ring-2');
+    expect(input.className).toContain('form-file-control');
     expect(input.getAttribute('aria-describedby')).toContain(
       'improved-keyboard-upload-instructions',
     );

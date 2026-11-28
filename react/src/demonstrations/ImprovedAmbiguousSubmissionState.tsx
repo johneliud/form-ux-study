@@ -17,11 +17,9 @@ const ROLE_OPTIONS = [
 const EMAIL_PATTERN =
   /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
 
-const CONTROL_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20'
+const CONTROL_CLASS = 'form-control mt-2'
 
-const FILE_CONTROL_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700'
+const FILE_CONTROL_CLASS = 'form-file-control mt-2'
 
 const MAX_RESUME_SIZE = 5 * 1024 * 1024
 const MOCK_SUBMISSION_DURATION = 5000
@@ -142,7 +140,7 @@ function submitToMockService(): Promise<void> {
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return message ? (
-    <p id={id} className="mt-2 text-sm font-medium text-red-800">
+    <p id={id} className="form-error">
       {message}
     </p>
   ) : null
@@ -254,12 +252,10 @@ function ImprovedAmbiguousSubmissionState() {
     <section
       id="improved-ambiguous-submission-state"
       aria-labelledby="improved-ambiguous-submission-state-heading"
-      className="mt-12 rounded-2xl border border-emerald-300 bg-white p-6 shadow-sm sm:p-8"
+      className="demo-section demo-section--improved"
     >
-      <div className="max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-emerald-800 uppercase">
-          Improved UX demonstration 4
-        </p>
+      <div className="max-w-2xl">
+        <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 4</p>
         <h2
           id="improved-ambiguous-submission-state-heading"
           className="mt-2 text-2xl font-bold text-slate-950"
@@ -275,19 +271,13 @@ function ImprovedAmbiguousSubmissionState() {
           <strong className="font-semibold">Impact:</strong> clear status feedback reduces
           uncertainty and accidental duplicate actions during the submission lifecycle.
         </p>
-        <a
-          href="#ambiguous-submission-state"
-          className="mt-4 inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-        >
+        <a href="#ambiguous-submission-state" className="demo-link mt-4">
           Compare the poor ambiguous submission demonstration
         </a>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section
-          aria-labelledby="improved-ambiguous-interaction-heading"
-          className="rounded-xl bg-slate-50 p-5"
-        >
+        <section aria-labelledby="improved-ambiguous-interaction-heading" className="demo-panel">
           <h3
             id="improved-ambiguous-interaction-heading"
             className="text-lg font-bold text-slate-950"
@@ -320,10 +310,7 @@ function ImprovedAmbiguousSubmissionState() {
           </p>
         </section>
 
-        <section
-          aria-labelledby="improved-ambiguous-impact-heading"
-          className="rounded-xl bg-slate-50 p-5"
-        >
+        <section aria-labelledby="improved-ambiguous-impact-heading" className="demo-panel">
           <h3 id="improved-ambiguous-impact-heading" className="text-lg font-bold text-slate-950">
             Why this helps
           </h3>
@@ -338,7 +325,7 @@ function ImprovedAmbiguousSubmissionState() {
 
       <section
         aria-labelledby="improved-ambiguous-application-heading"
-        className="mt-8 rounded-xl border border-slate-200 p-5 sm:p-6"
+        className="demo-form-surface mt-8"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -351,18 +338,10 @@ function ImprovedAmbiguousSubmissionState() {
             <p className="mt-2 text-sm text-slate-600">All fields in this section are required.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={fillSampleDetails}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
+            <button type="button" onClick={fillSampleDetails} className="button-secondary">
               Fill sample text details
             </button>
-            <button
-              type="button"
-              onClick={resetDemonstration}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
+            <button type="button" onClick={resetDemonstration} className="button-secondary">
               Reset demonstration
             </button>
           </div>
@@ -378,13 +357,10 @@ function ImprovedAmbiguousSubmissionState() {
             </h4>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="improved-ambiguous-full-name"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-ambiguous-full-name" className="form-label">
                   Full name (required)
                 </label>
-                <p id="improved-ambiguous-full-name-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-ambiguous-full-name-help" className="form-help">
                   Enter your full name as you would like it to appear on the application.
                 </p>
                 <input
@@ -409,13 +385,10 @@ function ImprovedAmbiguousSubmissionState() {
               </div>
 
               <div>
-                <label
-                  htmlFor="improved-ambiguous-email"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-ambiguous-email" className="form-label">
                   Email address (required)
                 </label>
-                <p id="improved-ambiguous-email-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-ambiguous-email-help" className="form-help">
                   Use an email address you can access.
                 </p>
                 <input
@@ -437,13 +410,10 @@ function ImprovedAmbiguousSubmissionState() {
               </div>
 
               <div>
-                <label
-                  htmlFor="improved-ambiguous-phone"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-ambiguous-phone" className="form-label">
                   Phone number (required)
                 </label>
-                <p id="improved-ambiguous-phone-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-ambiguous-phone-help" className="form-help">
                   Include at least 7 digits.
                 </p>
                 <input
@@ -465,13 +435,10 @@ function ImprovedAmbiguousSubmissionState() {
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="improved-ambiguous-location"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-ambiguous-location" className="form-label">
                   Location (required)
                 </label>
-                <p id="improved-ambiguous-location-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-ambiguous-location-help" className="form-help">
                   Enter your city and country, for example: Nairobi, Kenya.
                 </p>
                 <input
@@ -494,16 +461,10 @@ function ImprovedAmbiguousSubmissionState() {
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="improved-ambiguous-years-experience"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-ambiguous-years-experience" className="form-label">
                   Years of relevant experience (required)
                 </label>
-                <p
-                  id="improved-ambiguous-years-experience-help"
-                  className="mt-1 text-sm text-slate-600"
-                >
+                <p id="improved-ambiguous-years-experience-help" className="form-help">
                   Choose the range that best matches your relevant experience.
                 </p>
                 <select
@@ -551,13 +512,10 @@ function ImprovedAmbiguousSubmissionState() {
             </h4>
             <div className="mt-4 space-y-5">
               <div>
-                <label
-                  htmlFor="improved-ambiguous-role"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-ambiguous-role" className="form-label">
                   Role (required)
                 </label>
-                <p id="improved-ambiguous-role-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-ambiguous-role-help" className="form-help">
                   Choose the role you are applying for.
                 </p>
                 <select
@@ -586,13 +544,10 @@ function ImprovedAmbiguousSubmissionState() {
               </div>
 
               <div>
-                <label
-                  htmlFor="improved-ambiguous-resume"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-ambiguous-resume" className="form-label">
                   Resume (required)
                 </label>
-                <p id="improved-ambiguous-resume-help" className="mt-1 text-sm text-slate-600">
+                <p id="improved-ambiguous-resume-help" className="form-help">
                   PDF only, up to 5 MB.
                 </p>
                 <input
@@ -623,16 +578,10 @@ function ImprovedAmbiguousSubmissionState() {
               </div>
 
               <div>
-                <label
-                  htmlFor="improved-ambiguous-application-statement"
-                  className="block text-sm font-semibold text-slate-800"
-                >
+                <label htmlFor="improved-ambiguous-application-statement" className="form-label">
                   Application statement (required)
                 </label>
-                <p
-                  id="improved-ambiguous-application-statement-help"
-                  className="mt-1 text-sm text-slate-600"
-                >
+                <p id="improved-ambiguous-application-statement-help" className="form-help">
                   Briefly describe your relevant experience. Maximum 1500 characters.
                 </p>
                 <textarea
@@ -684,7 +633,7 @@ function ImprovedAmbiguousSubmissionState() {
               aria-live="polite"
               aria-atomic="true"
               tabIndex={-1}
-              className={`mt-4 rounded-lg border p-4 focus:outline-none focus:ring-2 focus:ring-teal-700 ${statusRegionClass}`}
+              className={`mt-4 rounded-lg border p-4  ${statusRegionClass}`}
             >
               {submissionStatus === 'submitting' && (
                 <div className="flex items-start gap-3">
@@ -719,11 +668,7 @@ function ImprovedAmbiguousSubmissionState() {
 
               {submissionStatus === 'success' && (
                 <div>
-                  <h5
-                    id="improved-success-heading"
-                    tabIndex={-1}
-                    className="text-base font-bold focus:outline-none focus:ring-2 focus:ring-green-700"
-                  >
+                  <h5 id="improved-success-heading" tabIndex={-1} className="text-base font-bold ">
                     Submission successful.{' '}
                   </h5>
                   <p className="mt-1 text-sm">
@@ -748,7 +693,7 @@ function ImprovedAmbiguousSubmissionState() {
             <button
               type="submit"
               disabled={submissionStatus !== 'idle'}
-              className="mt-5 w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
+              className="button-primary mt-5 w-full sm:w-auto"
             >
               {submissionStatus === 'submitting'
                 ? 'Submitting…'

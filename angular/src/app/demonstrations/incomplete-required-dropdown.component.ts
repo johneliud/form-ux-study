@@ -7,6 +7,7 @@ interface RoleFormControls {
 
 @Component({
   selector: 'app-incomplete-required-dropdown',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './incomplete-required-dropdown.component.html',
 })

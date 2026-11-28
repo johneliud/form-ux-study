@@ -32,12 +32,6 @@ const ROLE_OPTIONS = [
 const EMAIL_PATTERN =
   /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
 
-const CONTROL_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 shadow-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/20'
-
-const FILE_CONTROL_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-slate-200 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-[invalid=true]:border-red-700'
-
 type SubmissionStatus = 'idle' | 'submitting' | 'success' | 'error'
 
 type ApplicationValues = {
@@ -74,6 +68,105 @@ const ALL_FIELDS: FieldName[] = [
   'role',
   'resume',
   'applicationStatement',
+]
+
+const DEMONSTRATION_GROUPS = [
+  {
+    number: 'Demonstration 1',
+    title: 'Required role list',
+    links: [
+      {
+        href: '#incomplete-role-dropdown',
+        variant: 'poor' as const,
+        label: 'Try the incomplete required role list',
+      },
+      {
+        href: '#improved-required-dropdown',
+        variant: 'improved' as const,
+        label: 'Try the truthful required role list',
+      },
+    ],
+  },
+  {
+    number: 'Demonstration 2',
+    title: 'Name validation',
+    links: [
+      {
+        href: '#restrictive-name-validation',
+        variant: 'poor' as const,
+        label: 'Try the restrictive name validation',
+      },
+      {
+        href: '#improved-name-validation',
+        variant: 'improved' as const,
+        label: 'Try the flexible name validation',
+      },
+    ],
+  },
+  {
+    number: 'Demonstration 3',
+    title: 'Submission error',
+    links: [
+      {
+        href: '#generic-submission-error',
+        variant: 'poor' as const,
+        label: 'Try the generic submission error and lost input',
+      },
+      {
+        href: '#improved-submission-error',
+        variant: 'improved' as const,
+        label: 'Try the recoverable submission error',
+      },
+    ],
+  },
+  {
+    number: 'Demonstration 4',
+    title: 'Submission status',
+    links: [
+      {
+        href: '#ambiguous-submission-state',
+        variant: 'poor' as const,
+        label: 'Try the ambiguous submission state',
+      },
+      {
+        href: '#improved-ambiguous-submission-state',
+        variant: 'improved' as const,
+        label: 'Try the clear submission status',
+      },
+    ],
+  },
+  {
+    number: 'Demonstration 5',
+    title: 'Resume upload',
+    links: [
+      {
+        href: '#keyboard-inaccessible-control',
+        variant: 'poor' as const,
+        label: 'Try the keyboard-inaccessible resume upload',
+      },
+      {
+        href: '#improved-keyboard-accessible-control',
+        variant: 'improved' as const,
+        label: 'Try the keyboard-operable resume upload',
+      },
+    ],
+  },
+  {
+    number: 'Demonstration 6',
+    title: 'Application progress',
+    links: [
+      {
+        href: '#lost-progress',
+        variant: 'poor' as const,
+        label: 'Try the lost application progress',
+      },
+      {
+        href: '#improved-lost-progress',
+        variant: 'improved' as const,
+        label: 'Try the recoverable application progress',
+      },
+    ],
+  },
 ]
 
 function validateField(field: FieldName, value: ApplicationValues[FieldName]): string | undefined {
@@ -147,7 +240,7 @@ function submitToMockService(): Promise<{ reference: string }> {
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return message ? (
-    <p id={id} className="mt-2 text-sm font-medium text-red-800">
+    <p id={id} className="form-error">
       {message}
     </p>
   ) : null
@@ -223,95 +316,66 @@ function App() {
   return (
     <main
       id="baseline-application"
-      className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 lg:px-8"
+      className="min-h-dvh bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 sm:py-14 lg:px-8"
     >
-      <div className="mx-auto max-w-3xl">
-        <header className="mb-8">
-          <p className="text-sm font-semibold tracking-wide text-teal-700 uppercase">
-            Alderbrook Labs
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+      <div className="mx-auto w-full max-w-4xl space-y-10">
+        <header className="space-y-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-sm font-semibold tracking-widest text-teal-700 uppercase">
+              Alderbrook Labs
+            </p>
+            <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800">
+              Interactive UX study
+            </span>
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
             Job application
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+          <p className="max-w-[65ch] text-base leading-7 text-slate-600">
             Apply for a software engineering role at our fictional company. All information entered
             in this study remains in your browser.
           </p>
-          <nav aria-label="Demonstrations" className="mt-5 space-y-2">
-            <a
-              href="#incomplete-role-dropdown"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try demonstration 1: incomplete required role list
-            </a>
-            <a
-              href="#improved-required-dropdown"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try improved demonstration 1: truthful required role list
-            </a>
-            <a
-              href="#restrictive-name-validation"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try demonstration 2: restrictive name validation
-            </a>
-            <a
-              href="#improved-name-validation"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try improved demonstration 2: flexible name validation
-            </a>
-            <a
-              href="#generic-submission-error"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try demonstration 3: generic submission error and lost input
-            </a>
-            <a
-              href="#improved-submission-error"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try improved demonstration 3: recoverable submission error
-            </a>
-            <a
-              href="#ambiguous-submission-state"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try demonstration 4: ambiguous submission state
-            </a>
-            <a
-              href="#improved-ambiguous-submission-state"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try improved demonstration 4: clear submission status
-            </a>
-            <a
-              href="#keyboard-inaccessible-control"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try demonstration 5: keyboard-inaccessible resume upload
-            </a>
-            <a
-              href="#improved-keyboard-accessible-control"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try improved demonstration 5: keyboard-operable resume upload
-            </a>
-            <a
-              href="#lost-progress"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try demonstration 6: lost application progress
-            </a>
-            <a
-              href="#improved-lost-progress"
-              className="inline-block text-sm font-semibold text-teal-800 underline decoration-teal-700 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
-            >
-              Try improved demonstration 6: recoverable application progress
-            </a>
-          </nav>
+          <p className="max-w-[65ch] text-sm leading-6 text-slate-500">
+            This page holds six form UX demonstrations. Each problem appears twice: once in a
+            version that gets in the applicant's way, and once in a version that does not. Nothing
+            here reaches a real employer.
+          </p>
         </header>
+
+        <nav aria-labelledby="demonstrations-heading" className="surface-card p-6 sm:p-8">
+          <div className="max-w-2xl">
+            <h2 id="demonstrations-heading" className="text-lg font-bold text-slate-950">
+              Demonstrations
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600">
+              Jump to any demonstration below. Each group pairs the problem with the improved
+              version.
+            </p>
+          </div>
+
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {DEMONSTRATION_GROUPS.map((group) => (
+              <li key={group.number} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                  {group.number}
+                </p>
+                <h3 className="mt-1 text-sm font-bold text-slate-950">{group.title}</h3>
+                <ul className="mt-3 space-y-1">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} className="demo-nav-link">
+                        <span className={`demo-nav-badge demo-nav-badge--${link.variant}`}>
+                          {link.variant === 'poor' ? 'Poor' : 'Improved'}
+                        </span>
+                        <span>{link.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {submissionStatus === 'success' ? (
           <section
@@ -346,314 +410,326 @@ function App() {
             </div>
           </section>
         ) : (
-          <form
-            ref={formElement}
-            onSubmit={handleSubmit}
-            noValidate
-            className="space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+          <section
+            id="baseline-form"
+            aria-labelledby="baseline-form-heading"
+            className="surface-card overflow-hidden"
           >
-            {submissionStatus === 'error' && (
-              <div
-                role="alert"
-                className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-900"
-              >
-                {submissionError}
-              </div>
-            )}
+            <div className="border-b border-slate-200 bg-slate-50 px-6 py-5 sm:px-8">
+              <h2 id="baseline-form-heading" className="text-lg font-bold text-slate-950">
+                Application form
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">All fields in this form are required.</p>
+            </div>
 
-            <section aria-labelledby="candidate-details-heading" className="space-y-6">
-              <div>
-                <h2 id="candidate-details-heading" className="text-xl font-bold text-slate-950">
-                  Candidate details
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  All fields in this section are required.
-                </p>
-              </div>
-
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <label htmlFor="full-name" className="block text-sm font-semibold text-slate-800">
-                    Full name (required)
-                  </label>
-                  <p id="full-name-help" className="mt-1 text-sm text-slate-600">
-                    Enter your full name as you would like it to appear on the application.
-                  </p>
-                  <input
-                    id="full-name"
-                    type="text"
-                    value={values.fullName}
-                    onChange={(event) => updateField('fullName', event.target.value)}
-                    onBlur={() => markFieldTouched('fullName')}
-                    required
-                    autoComplete="name"
-                    aria-describedby="full-name-help full-name-error"
-                    aria-invalid={
-                      touchedFields.has('fullName') && errors.fullName ? 'true' : undefined
-                    }
-                    className={CONTROL_CLASS}
-                  />
-                  <FieldError
-                    id="full-name-error"
-                    message={touchedFields.has('fullName') ? errors.fullName : undefined}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-slate-800">
-                    Email address (required)
-                  </label>
-                  <p id="email-help" className="mt-1 text-sm text-slate-600">
-                    Use an email address you can access.
-                  </p>
-                  <input
-                    id="email"
-                    type="email"
-                    value={values.email}
-                    onChange={(event) => updateField('email', event.target.value)}
-                    onBlur={() => markFieldTouched('email')}
-                    required
-                    autoComplete="email"
-                    aria-describedby="email-help email-error"
-                    aria-invalid={touchedFields.has('email') && errors.email ? 'true' : undefined}
-                    className={CONTROL_CLASS}
-                  />
-                  <FieldError
-                    id="email-error"
-                    message={touchedFields.has('email') ? errors.email : undefined}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-semibold text-slate-800">
-                    Phone number (required)
-                  </label>
-                  <p id="phone-help" className="mt-1 text-sm text-slate-600">
-                    Include at least 7 digits.
-                  </p>
-                  <input
-                    id="phone"
-                    type="tel"
-                    value={values.phone}
-                    onChange={(event) => updateField('phone', event.target.value)}
-                    onBlur={() => markFieldTouched('phone')}
-                    required
-                    autoComplete="tel"
-                    aria-describedby="phone-help phone-error"
-                    aria-invalid={touchedFields.has('phone') && errors.phone ? 'true' : undefined}
-                    className={CONTROL_CLASS}
-                  />
-                  <FieldError
-                    id="phone-error"
-                    message={touchedFields.has('phone') ? errors.phone : undefined}
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label htmlFor="location" className="block text-sm font-semibold text-slate-800">
-                    Location (required)
-                  </label>
-                  <p id="location-help" className="mt-1 text-sm text-slate-600">
-                    Enter your city and country, for example: Nairobi, Kenya.
-                  </p>
-                  <input
-                    id="location"
-                    type="text"
-                    value={values.location}
-                    onChange={(event) => updateField('location', event.target.value)}
-                    onBlur={() => markFieldTouched('location')}
-                    required
-                    aria-describedby="location-help location-error"
-                    aria-invalid={
-                      touchedFields.has('location') && errors.location ? 'true' : undefined
-                    }
-                    className={CONTROL_CLASS}
-                  />
-                  <FieldError
-                    id="location-error"
-                    message={touchedFields.has('location') ? errors.location : undefined}
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label
-                    htmlFor="years-experience"
-                    className="block text-sm font-semibold text-slate-800"
-                  >
-                    Years of relevant experience (required)
-                  </label>
-                  <p id="years-experience-help" className="mt-1 text-sm text-slate-600">
-                    Choose the range that best matches your relevant experience.
-                  </p>
-                  <select
-                    id="years-experience"
-                    value={values.yearsExperience}
-                    onChange={(event) => updateField('yearsExperience', event.target.value)}
-                    onBlur={() => markFieldTouched('yearsExperience')}
-                    required
-                    aria-describedby="years-experience-help years-experience-error"
-                    aria-invalid={
-                      touchedFields.has('yearsExperience') && errors.yearsExperience
-                        ? 'true'
-                        : undefined
-                    }
-                    className={CONTROL_CLASS}
-                  >
-                    <option value="" disabled>
-                      Select your experience
-                    </option>
-                    {EXPERIENCE_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                  <FieldError
-                    id="years-experience-error"
-                    message={
-                      touchedFields.has('yearsExperience') ? errors.yearsExperience : undefined
-                    }
-                  />
-                </div>
-              </div>
-            </section>
-
-            <section
-              aria-labelledby="role-application-heading"
-              className="space-y-6 border-t border-slate-200 pt-8"
+            <form
+              ref={formElement}
+              onSubmit={handleSubmit}
+              noValidate
+              className="space-y-10 px-6 py-6 sm:px-8 sm:py-8"
             >
-              <div>
-                <h2 id="role-application-heading" className="text-xl font-bold text-slate-950">
-                  Role and application
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  All fields in this section are required.
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div>
-                  <label htmlFor="role" className="block text-sm font-semibold text-slate-800">
-                    Role (required)
-                  </label>
-                  <p id="role-help" className="mt-1 text-sm text-slate-600">
-                    Choose the role you are applying for.
-                  </p>
-                  <select
-                    id="role"
-                    value={values.role}
-                    onChange={(event) => updateField('role', event.target.value)}
-                    onBlur={() => markFieldTouched('role')}
-                    required
-                    aria-describedby="role-help role-error"
-                    aria-invalid={touchedFields.has('role') && errors.role ? 'true' : undefined}
-                    className={CONTROL_CLASS}
-                  >
-                    <option value="" disabled>
-                      Select a role
-                    </option>
-                    {ROLE_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                  <FieldError
-                    id="role-error"
-                    message={touchedFields.has('role') ? errors.role : undefined}
-                  />
+              {submissionStatus === 'error' && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-900"
+                >
+                  {submissionError}
                 </div>
-
-                <div>
-                  <label htmlFor="resume" className="block text-sm font-semibold text-slate-800">
-                    Resume (required)
-                  </label>
-                  <p id="resume-help" className="mt-1 text-sm text-slate-600">
-                    PDF only, up to 5 MB.
-                  </p>
-                  <input
-                    id="resume"
-                    type="file"
-                    onChange={handleResumeChange}
-                    onBlur={() => markFieldTouched('resume')}
-                    required
-                    accept=".pdf,application/pdf"
-                    aria-describedby="resume-help resume-error"
-                    aria-invalid={touchedFields.has('resume') && errors.resume ? 'true' : undefined}
-                    className={FILE_CONTROL_CLASS}
-                  />
-                  <FieldError
-                    id="resume-error"
-                    message={touchedFields.has('resume') ? errors.resume : undefined}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="application-statement"
-                    className="block text-sm font-semibold text-slate-800"
-                  >
-                    Application statement (required)
-                  </label>
-                  <p id="application-statement-help" className="mt-1 text-sm text-slate-600">
-                    Briefly describe your relevant experience. Maximum 1500 characters.
-                  </p>
-                  <textarea
-                    id="application-statement"
-                    value={values.applicationStatement}
-                    onChange={(event) => updateField('applicationStatement', event.target.value)}
-                    onBlur={() => markFieldTouched('applicationStatement')}
-                    required
-                    maxLength={1500}
-                    rows={7}
-                    aria-describedby="application-statement-help application-statement-error"
-                    aria-invalid={
-                      touchedFields.has('applicationStatement') && errors.applicationStatement
-                        ? 'true'
-                        : undefined
-                    }
-                    className={`${CONTROL_CLASS} resize-y`}
-                  />
-                  <FieldError
-                    id="application-statement-error"
-                    message={
-                      touchedFields.has('applicationStatement')
-                        ? errors.applicationStatement
-                        : undefined
-                    }
-                  />
-                </div>
-              </div>
-            </section>
-
-            <section
-              aria-labelledby="review-submission-heading"
-              className="space-y-5 border-t border-slate-200 pt-8"
-            >
-              <div>
-                <h2 id="review-submission-heading" className="text-xl font-bold text-slate-950">
-                  Review and submission
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  Review your details, then submit the fictional application.
-                </p>
-              </div>
-
-              {submissionStatus === 'submitting' && (
-                <p role="status" className="rounded-lg bg-teal-50 p-4 font-medium text-teal-900">
-                  Submitting your application…
-                </p>
               )}
 
-              <button
-                type="submit"
-                disabled={submissionStatus === 'submitting'}
-                className="w-full rounded-lg bg-teal-800 px-5 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
+              <section aria-labelledby="candidate-details-heading" className="space-y-6">
+                <div>
+                  <h3 id="candidate-details-heading" className="text-xl font-bold text-slate-950">
+                    Candidate details
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">
+                    All fields in this section are required.
+                  </p>
+                </div>
+
+                <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                  <div className="sm:col-span-2">
+                    <label htmlFor="full-name" className="form-label">
+                      Full name (required)
+                    </label>
+                    <p id="full-name-help" className="form-help">
+                      Enter your full name as you would like it to appear on the application.
+                    </p>
+                    <input
+                      id="full-name"
+                      type="text"
+                      value={values.fullName}
+                      onChange={(event) => updateField('fullName', event.target.value)}
+                      onBlur={() => markFieldTouched('fullName')}
+                      required
+                      autoComplete="name"
+                      aria-describedby="full-name-help full-name-error"
+                      aria-invalid={
+                        touchedFields.has('fullName') && errors.fullName ? 'true' : undefined
+                      }
+                      className="form-control mt-2"
+                    />
+                    <FieldError
+                      id="full-name-error"
+                      message={touchedFields.has('fullName') ? errors.fullName : undefined}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="form-label">
+                      Email address (required)
+                    </label>
+                    <p id="email-help" className="form-help">
+                      Use an email address you can access.
+                    </p>
+                    <input
+                      id="email"
+                      type="email"
+                      value={values.email}
+                      onChange={(event) => updateField('email', event.target.value)}
+                      onBlur={() => markFieldTouched('email')}
+                      required
+                      autoComplete="email"
+                      aria-describedby="email-help email-error"
+                      aria-invalid={touchedFields.has('email') && errors.email ? 'true' : undefined}
+                      className="form-control mt-2"
+                    />
+                    <FieldError
+                      id="email-error"
+                      message={touchedFields.has('email') ? errors.email : undefined}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="phone" className="form-label">
+                      Phone number (required)
+                    </label>
+                    <p id="phone-help" className="form-help">
+                      Include at least 7 digits.
+                    </p>
+                    <input
+                      id="phone"
+                      type="tel"
+                      value={values.phone}
+                      onChange={(event) => updateField('phone', event.target.value)}
+                      onBlur={() => markFieldTouched('phone')}
+                      required
+                      autoComplete="tel"
+                      aria-describedby="phone-help phone-error"
+                      aria-invalid={touchedFields.has('phone') && errors.phone ? 'true' : undefined}
+                      className="form-control mt-2"
+                    />
+                    <FieldError
+                      id="phone-error"
+                      message={touchedFields.has('phone') ? errors.phone : undefined}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="location" className="form-label">
+                      Location (required)
+                    </label>
+                    <p id="location-help" className="form-help">
+                      Enter your city and country, for example: Nairobi, Kenya.
+                    </p>
+                    <input
+                      id="location"
+                      type="text"
+                      value={values.location}
+                      onChange={(event) => updateField('location', event.target.value)}
+                      onBlur={() => markFieldTouched('location')}
+                      required
+                      aria-describedby="location-help location-error"
+                      aria-invalid={
+                        touchedFields.has('location') && errors.location ? 'true' : undefined
+                      }
+                      className="form-control mt-2"
+                    />
+                    <FieldError
+                      id="location-error"
+                      message={touchedFields.has('location') ? errors.location : undefined}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="years-experience" className="form-label">
+                      Years of relevant experience (required)
+                    </label>
+                    <p id="years-experience-help" className="form-help">
+                      Choose the range that best matches your relevant experience.
+                    </p>
+                    <select
+                      id="years-experience"
+                      value={values.yearsExperience}
+                      onChange={(event) => updateField('yearsExperience', event.target.value)}
+                      onBlur={() => markFieldTouched('yearsExperience')}
+                      required
+                      aria-describedby="years-experience-help years-experience-error"
+                      aria-invalid={
+                        touchedFields.has('yearsExperience') && errors.yearsExperience
+                          ? 'true'
+                          : undefined
+                      }
+                      className="form-control mt-2"
+                    >
+                      <option value="" disabled>
+                        Select your experience
+                      </option>
+                      {EXPERIENCE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <FieldError
+                      id="years-experience-error"
+                      message={
+                        touchedFields.has('yearsExperience') ? errors.yearsExperience : undefined
+                      }
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <section
+                aria-labelledby="role-application-heading"
+                className="space-y-6 border-t border-slate-200 pt-8"
               >
-                {submissionStatus === 'submitting' ? 'Submitting…' : 'Submit application'}
-              </button>
-            </section>
-          </form>
+                <div>
+                  <h3 id="role-application-heading" className="text-xl font-bold text-slate-950">
+                    Role and application
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">
+                    All fields in this section are required.
+                  </p>
+                </div>
+
+                <div className="space-y-6">
+                  <div>
+                    <label htmlFor="role" className="form-label">
+                      Role (required)
+                    </label>
+                    <p id="role-help" className="form-help">
+                      Choose the role you are applying for.
+                    </p>
+                    <select
+                      id="role"
+                      value={values.role}
+                      onChange={(event) => updateField('role', event.target.value)}
+                      onBlur={() => markFieldTouched('role')}
+                      required
+                      aria-describedby="role-help role-error"
+                      aria-invalid={touchedFields.has('role') && errors.role ? 'true' : undefined}
+                      className="form-control mt-2"
+                    >
+                      <option value="" disabled>
+                        Select a role
+                      </option>
+                      {ROLE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <FieldError
+                      id="role-error"
+                      message={touchedFields.has('role') ? errors.role : undefined}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="resume" className="form-label">
+                      Resume (required)
+                    </label>
+                    <p id="resume-help" className="form-help">
+                      PDF only, up to 5 MB.
+                    </p>
+                    <input
+                      id="resume"
+                      type="file"
+                      onChange={handleResumeChange}
+                      onBlur={() => markFieldTouched('resume')}
+                      required
+                      accept=".pdf,application/pdf"
+                      aria-describedby="resume-help resume-error"
+                      aria-invalid={
+                        touchedFields.has('resume') && errors.resume ? 'true' : undefined
+                      }
+                      className="form-file-control mt-2"
+                    />
+                    <FieldError
+                      id="resume-error"
+                      message={touchedFields.has('resume') ? errors.resume : undefined}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="application-statement" className="form-label">
+                      Application statement (required)
+                    </label>
+                    <p id="application-statement-help" className="form-help">
+                      Briefly describe your relevant experience. Maximum 1500 characters.
+                    </p>
+                    <textarea
+                      id="application-statement"
+                      value={values.applicationStatement}
+                      onChange={(event) => updateField('applicationStatement', event.target.value)}
+                      onBlur={() => markFieldTouched('applicationStatement')}
+                      required
+                      maxLength={1500}
+                      rows={7}
+                      aria-describedby="application-statement-help application-statement-error"
+                      aria-invalid={
+                        touchedFields.has('applicationStatement') && errors.applicationStatement
+                          ? 'true'
+                          : undefined
+                      }
+                      className="form-control mt-2 resize-y"
+                    />
+                    <FieldError
+                      id="application-statement-error"
+                      message={
+                        touchedFields.has('applicationStatement')
+                          ? errors.applicationStatement
+                          : undefined
+                      }
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <section
+                aria-labelledby="review-submission-heading"
+                className="space-y-5 border-t border-slate-200 pt-8"
+              >
+                <div>
+                  <h3 id="review-submission-heading" className="text-xl font-bold text-slate-950">
+                    Review and submission
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600">
+                    Review your details, then submit the fictional application.
+                  </p>
+                </div>
+
+                {submissionStatus === 'submitting' && (
+                  <p
+                    role="status"
+                    className="rounded-lg border border-teal-200 bg-teal-50 p-4 font-medium text-teal-900"
+                  >
+                    Submitting your application…
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submissionStatus === 'submitting'}
+                  className="button-primary w-full sm:w-auto"
+                >
+                  {submissionStatus === 'submitting' ? 'Submitting…' : 'Submit application'}
+                </button>
+              </section>
+            </form>
+          </section>
         )}
 
         <IncompleteRequiredDropdown />

@@ -25,6 +25,7 @@ const englishLettersAndSpacesValidator: ValidatorFn = (
 
 @Component({
   selector: 'app-restrictive-name-validation',
+  host: { style: 'display: block' },
   imports: [ReactiveFormsModule],
   templateUrl: './restrictive-name-validation.component.html',
 })
