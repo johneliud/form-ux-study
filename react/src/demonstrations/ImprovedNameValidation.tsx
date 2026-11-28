@@ -1,6 +1,12 @@
 import { useRef, useState, type FormEvent } from 'react'
 
-const NAME_EXAMPLES = ["O'Connor", 'Anne-Marie', 'José', 'Amina Otieno'] as const
+const NAME_EXAMPLES = [
+  "Amara O'Brien-Nakamura",
+  "O'Connor",
+  'Anne-Marie',
+  'José',
+  'Amina Otieno',
+] as const
 
 function ImprovedNameValidation() {
   const [name, setName] = useState('')

@@ -1,7 +1,12 @@
 import { useRef, useState, type FormEvent } from 'react'
 
 const ENGLISH_LETTERS_AND_SPACES_PATTERN = /^[A-Za-z ]+$/
-const REJECTED_NAME_EXAMPLES = ["O'Connor", 'Anne-Marie', 'José'] as const
+const REJECTED_NAME_EXAMPLES = [
+  "Amara O'Brien-Nakamura",
+  "O'Connor",
+  'Anne-Marie',
+  'José',
+] as const
 const ACCEPTED_NAME_EXAMPLE = 'Amina Otieno'
 
 function RestrictiveNameValidation() {
