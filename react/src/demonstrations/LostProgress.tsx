@@ -173,7 +173,7 @@ function LostProgress() {
       aria-labelledby="lost-progress-heading"
       className="demo-section h-full border-slate-300"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-amber-800">Poor UX demonstration 6</p>
         <h2 id="lost-progress-heading" className="mt-2 text-2xl font-bold text-slate-950">
           Application progress disappears on refresh

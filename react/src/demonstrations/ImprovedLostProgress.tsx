@@ -330,7 +330,7 @@ function ImprovedLostProgress() {
       aria-labelledby="improved-lost-progress-heading"
       className="demo-section h-full demo-section--improved"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 6</p>
         <h2 id="improved-lost-progress-heading" className="mt-2 text-2xl font-bold text-slate-950">
           Application progress survives a refresh

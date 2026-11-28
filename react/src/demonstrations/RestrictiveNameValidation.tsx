@@ -42,7 +42,7 @@ function RestrictiveNameValidation() {
       aria-labelledby="restrictive-name-validation-heading"
       className="demo-section h-full border-slate-300"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-amber-800">Poor UX demonstration 2</p>
         <h2
           id="restrictive-name-validation-heading"

@@ -254,7 +254,7 @@ function ImprovedAmbiguousSubmissionState() {
       aria-labelledby="improved-ambiguous-submission-state-heading"
       className="demo-section h-full demo-section--improved"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 4</p>
         <h2
           id="improved-ambiguous-submission-state-heading"

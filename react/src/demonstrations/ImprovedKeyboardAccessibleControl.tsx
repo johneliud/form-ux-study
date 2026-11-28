@@ -22,7 +22,7 @@ function ImprovedKeyboardAccessibleControl() {
       aria-labelledby="improved-keyboard-accessible-control-heading"
       className="demo-section h-full demo-section--improved"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 5</p>
         <h2
           id="improved-keyboard-accessible-control-heading"

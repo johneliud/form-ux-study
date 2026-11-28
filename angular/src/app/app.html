@@ -13,11 +13,11 @@
         </span>
       </div>
       <h1 class="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Job application</h1>
-      <p class="max-w-[65ch] text-base leading-7 text-slate-600">
+      <p class="text-base leading-7 text-slate-600">
         Apply for a software engineering role at our fictional company. All information entered in
         this study remains in your browser.
       </p>
-      <p class="max-w-[65ch] text-sm leading-6 text-slate-500">
+      <p class="text-sm leading-6 text-slate-500">
         This page holds six form UX demonstrations. Each problem appears twice: once in a version
         that gets in the applicant's way, and once in a version that does not. Nothing here reaches
         a real employer.
@@ -25,7 +25,7 @@
     </header>
 
     <nav aria-labelledby="demonstrations-heading" class="surface-card p-6 sm:p-8">
-      <div class="max-w-2xl">
+      <div>
         <h2 id="demonstrations-heading" class="text-lg font-bold text-slate-950">Demonstrations</h2>
         <p class="mt-1 text-sm leading-6 text-slate-600">
           Jump to any demonstration below. Each group pairs the problem with the improved version.
@@ -164,7 +164,7 @@
     @if (submissionStatus() === 'success') {
       <section
         role="status"
-        class="max-w-4xl rounded-2xl border border-green-300 bg-white p-6 shadow-sm sm:p-8"
+        class="rounded-2xl border border-green-300 bg-white p-6 shadow-sm sm:p-8"
         aria-labelledby="success-heading"
       >
         <div class="flex items-start gap-4">
@@ -197,7 +197,7 @@
       <section
         id="baseline-form"
         aria-labelledby="baseline-form-heading"
-        class="surface-card max-w-4xl overflow-hidden"
+        class="surface-card overflow-hidden"
       >
         <div class="border-b border-slate-200 bg-slate-50 px-6 py-5 sm:px-8">
           <h2 id="baseline-form-heading" class="text-lg font-bold text-slate-950">
@@ -227,8 +227,8 @@
               <p class="mt-1 text-sm text-slate-600">All fields in this section are required.</p>
             </div>
 
-            <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-              <div class="sm:col-span-2">
+            <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div class="sm:col-span-2 lg:col-span-3">
                 <label for="full-name" class="form-label">Full name (required)</label>
                 <p id="full-name-help" class="form-help">
                   Enter your full name as you would like it to appear on the application.
@@ -381,7 +381,7 @@
               <p class="mt-1 text-sm text-slate-600">All fields in this section are required.</p>
             </div>
 
-            <div class="space-y-6">
+            <div class="grid gap-6 sm:grid-cols-2">
               <div>
                 <label for="role" class="form-label">Role (required)</label>
                 <p id="role-help" class="form-help">Choose the role you are applying for.</p>
@@ -442,7 +442,7 @@
                 }
               </div>
 
-              <div>
+              <div class="sm:col-span-2">
                 <label for="application-statement" class="form-label">
                   Application statement (required)
                 </label>

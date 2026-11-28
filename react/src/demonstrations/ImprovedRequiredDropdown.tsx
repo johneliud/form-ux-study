@@ -58,7 +58,7 @@ function ImprovedRequiredDropdown() {
       aria-labelledby="improved-required-dropdown-heading"
       className="demo-section h-full demo-section--improved"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 1</p>
         <h2
           id="improved-required-dropdown-heading"

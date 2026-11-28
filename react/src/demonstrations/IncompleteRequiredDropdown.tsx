@@ -40,7 +40,7 @@ function IncompleteRequiredDropdown() {
       aria-labelledby="incomplete-role-dropdown-heading"
       className="demo-section h-full border-slate-300"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-amber-800">Poor UX demonstration 1</p>
         <h2
           id="incomplete-role-dropdown-heading"

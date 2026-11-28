@@ -40,7 +40,7 @@ function ImprovedNameValidation() {
       aria-labelledby="improved-name-validation-heading"
       className="demo-section h-full demo-section--improved"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 2</p>
         <h2
           id="improved-name-validation-heading"

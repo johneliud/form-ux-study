@@ -210,7 +210,7 @@ function AmbiguousSubmissionState() {
       aria-labelledby="ambiguous-submission-state-heading"
       className="demo-section h-full border-slate-300"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-amber-800">Poor UX demonstration 4</p>
         <h2
           id="ambiguous-submission-state-heading"

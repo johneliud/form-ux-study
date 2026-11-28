@@ -225,7 +225,7 @@ function ImprovedSubmissionError() {
       aria-labelledby="improved-submission-error-heading"
       className="demo-section h-full demo-section--improved"
     >
-      <div className="max-w-2xl">
+      <div>
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 3</p>
         <h2
           id="improved-submission-error-heading"

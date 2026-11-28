@@ -331,11 +331,11 @@ function App() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
             Job application
           </h1>
-          <p className="max-w-[65ch] text-base leading-7 text-slate-600">
+          <p className="text-base leading-7 text-slate-600">
             Apply for a software engineering role at our fictional company. All information entered
             in this study remains in your browser.
           </p>
-          <p className="max-w-[65ch] text-sm leading-6 text-slate-500">
+          <p className="text-sm leading-6 text-slate-500">
             This page holds six form UX demonstrations. Each problem appears twice: once in a
             version that gets in the applicant's way, and once in a version that does not. Nothing
             here reaches a real employer.
@@ -343,7 +343,7 @@ function App() {
         </header>
 
         <nav aria-labelledby="demonstrations-heading" className="surface-card p-6 sm:p-8">
-          <div className="max-w-2xl">
+          <div>
             <h2 id="demonstrations-heading" className="text-lg font-bold text-slate-950">
               Demonstrations
             </h2>
@@ -380,7 +380,7 @@ function App() {
         {submissionStatus === 'success' ? (
           <section
             role="status"
-            className="max-w-4xl rounded-2xl border border-green-300 bg-white p-6 shadow-sm sm:p-8"
+            className="rounded-2xl border border-green-300 bg-white p-6 shadow-sm sm:p-8"
             aria-labelledby="success-heading"
           >
             <div className="flex items-start gap-4">
@@ -413,7 +413,7 @@ function App() {
           <section
             id="baseline-form"
             aria-labelledby="baseline-form-heading"
-            className="surface-card max-w-4xl overflow-hidden"
+            className="surface-card overflow-hidden"
           >
             <div className="border-b border-slate-200 bg-slate-50 px-6 py-5 sm:px-8">
               <h2 id="baseline-form-heading" className="text-lg font-bold text-slate-950">
@@ -447,8 +447,8 @@ function App() {
                   </p>
                 </div>
 
-                <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
+                <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="sm:col-span-2 lg:col-span-3">
                     <label htmlFor="full-name" className="form-label">
                       Full name (required)
                     </label>
@@ -604,7 +604,7 @@ function App() {
                   </p>
                 </div>
 
-                <div className="space-y-6">
+                <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label htmlFor="role" className="form-label">
                       Role (required)
@@ -663,7 +663,7 @@ function App() {
                     />
                   </div>
 
-                  <div>
+                  <div className="sm:col-span-2">
                     <label htmlFor="application-statement" className="form-label">
                       Application statement (required)
                     </label>
