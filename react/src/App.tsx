@@ -318,7 +318,7 @@ function App() {
       id="baseline-application"
       className="min-h-dvh bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 sm:py-14 lg:px-8"
     >
-      <div className="mx-auto w-full max-w-4xl space-y-10">
+      <div className="mx-auto w-full max-w-screen-2xl space-y-10">
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <p className="text-sm font-semibold tracking-widest text-teal-700 uppercase">
@@ -353,7 +353,7 @@ function App() {
             </p>
           </div>
 
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DEMONSTRATION_GROUPS.map((group) => (
               <li key={group.number} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
@@ -380,7 +380,7 @@ function App() {
         {submissionStatus === 'success' ? (
           <section
             role="status"
-            className="rounded-2xl border border-green-300 bg-white p-6 shadow-sm sm:p-8"
+            className="max-w-4xl rounded-2xl border border-green-300 bg-white p-6 shadow-sm sm:p-8"
             aria-labelledby="success-heading"
           >
             <div className="flex items-start gap-4">
@@ -413,7 +413,7 @@ function App() {
           <section
             id="baseline-form"
             aria-labelledby="baseline-form-heading"
-            className="surface-card overflow-hidden"
+            className="surface-card max-w-4xl overflow-hidden"
           >
             <div className="border-b border-slate-200 bg-slate-50 px-6 py-5 sm:px-8">
               <h2 id="baseline-form-heading" className="text-lg font-bold text-slate-950">
@@ -732,18 +732,30 @@ function App() {
           </section>
         )}
 
-        <IncompleteRequiredDropdown />
-        <ImprovedRequiredDropdown />
-        <RestrictiveNameValidation />
-        <ImprovedNameValidation />
-        <GenericSubmissionError />
-        <ImprovedSubmissionError />
-        <AmbiguousSubmissionState />
-        <ImprovedAmbiguousSubmissionState />
-        <KeyboardInaccessibleControl />
-        <ImprovedKeyboardAccessibleControl />
-        <LostProgress />
-        <ImprovedLostProgress />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <IncompleteRequiredDropdown />
+          <ImprovedRequiredDropdown />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <RestrictiveNameValidation />
+          <ImprovedNameValidation />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <GenericSubmissionError />
+          <ImprovedSubmissionError />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <AmbiguousSubmissionState />
+          <ImprovedAmbiguousSubmissionState />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <KeyboardInaccessibleControl />
+          <ImprovedKeyboardAccessibleControl />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <LostProgress />
+          <ImprovedLostProgress />
+        </div>
       </div>
     </main>
   )

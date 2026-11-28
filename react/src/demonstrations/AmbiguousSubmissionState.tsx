@@ -208,7 +208,7 @@ function AmbiguousSubmissionState() {
     <section
       id="ambiguous-submission-state"
       aria-labelledby="ambiguous-submission-state-heading"
-      className="demo-section border-slate-300"
+      className="demo-section h-full border-slate-300"
     >
       <div className="max-w-2xl">
         <p className="demo-eyebrow text-amber-800">Poor UX demonstration 4</p>
@@ -233,7 +233,7 @@ function AmbiguousSubmissionState() {
         </a>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 @3xl:grid-cols-2">
         <section aria-labelledby="ambiguous-interaction-heading" className="demo-panel">
           <h3 id="ambiguous-interaction-heading" className="text-lg font-bold text-slate-950">
             Reproducible interaction
@@ -300,7 +300,7 @@ function AmbiguousSubmissionState() {
             >
               Candidate details
             </h4>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            <div className="mt-4 grid gap-5 @2xl:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="ambiguous-full-name" className="form-label">
                   Full name (required)

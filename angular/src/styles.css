@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  font-family: var(--font-display); 
+}
+
 @layer base {
   body {
     @apply bg-slate-50 text-slate-900 antialiased;
@@ -8,6 +17,7 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 
@@ -77,6 +87,7 @@
 
   .demo-section {
     @apply scroll-mt-6 rounded-2xl border bg-white p-6 shadow-sm sm:p-8;
+    container-type: inline-size;
   }
 
   .demo-section--improved {

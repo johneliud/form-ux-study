@@ -40,7 +40,7 @@ function RestrictiveNameValidation() {
     <section
       id="restrictive-name-validation"
       aria-labelledby="restrictive-name-validation-heading"
-      className="demo-section border-slate-300"
+      className="demo-section h-full border-slate-300"
     >
       <div className="max-w-2xl">
         <p className="demo-eyebrow text-amber-800">Poor UX demonstration 2</p>
@@ -68,7 +68,7 @@ function RestrictiveNameValidation() {
         </a>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 @3xl:grid-cols-2">
         <section aria-labelledby="name-rule-heading" className="demo-panel">
           <h3 id="name-rule-heading" className="text-lg font-bold text-slate-950">
             Broken validation rule

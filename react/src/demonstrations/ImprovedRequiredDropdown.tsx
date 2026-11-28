@@ -56,7 +56,7 @@ function ImprovedRequiredDropdown() {
     <section
       id="improved-required-dropdown"
       aria-labelledby="improved-required-dropdown-heading"
-      className="demo-section demo-section--improved"
+      className="demo-section h-full demo-section--improved"
     >
       <div className="max-w-2xl">
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 1</p>
@@ -81,12 +81,12 @@ function ImprovedRequiredDropdown() {
         </a>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 @3xl:grid-cols-2">
         <section aria-labelledby="improved-candidate-context-heading" className="demo-panel">
           <h3 id="improved-candidate-context-heading" className="text-lg font-bold text-slate-950">
             Candidate context
           </h3>
-          <dl className="mt-4 grid gap-x-4 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
+          <dl className="mt-4 grid gap-x-4 gap-y-3 text-sm @xl:grid-cols-[auto_1fr]">
             <dt className="font-semibold text-slate-700">Full name</dt>
             <dd className="text-slate-900">Amara O'Brien-Nakamura</dd>
             <dt className="font-semibold text-slate-700">Email</dt>

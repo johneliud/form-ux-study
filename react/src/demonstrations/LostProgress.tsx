@@ -19,8 +19,7 @@ const EMAIL_PATTERN =
 
 const CONTROL_CLASS = 'form-control mt-2'
 
-const FILE_CONTROL_CLASS =
-  'form-file-control mt-2'
+const FILE_CONTROL_CLASS = 'form-file-control mt-2'
 
 const SAMPLE_STATEMENT =
   'I build accessible web interfaces with Angular and React, and I led the frontend rework that turned our inconsistent design system into a documented one. I would like to bring that experience to the frontend platform team at Alderbrook Labs.'
@@ -172,7 +171,7 @@ function LostProgress() {
     <section
       id="lost-progress"
       aria-labelledby="lost-progress-heading"
-      className="demo-section border-slate-300"
+      className="demo-section h-full border-slate-300"
     >
       <div className="max-w-2xl">
         <p className="demo-eyebrow text-amber-800">Poor UX demonstration 6</p>
@@ -194,7 +193,7 @@ function LostProgress() {
         </a>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 @3xl:grid-cols-2">
         <section aria-labelledby="lost-progress-reproduction-heading" className="demo-panel">
           <h3 id="lost-progress-reproduction-heading" className="text-lg font-bold text-slate-950">
             Reproduce the loss
@@ -270,7 +269,7 @@ function LostProgress() {
             >
               Candidate details
             </h4>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            <div className="mt-4 grid gap-5 @2xl:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="lost-progress-full-name" className="form-label">
                   Full name (required)

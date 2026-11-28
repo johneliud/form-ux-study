@@ -228,7 +228,7 @@ function GenericSubmissionError() {
     <section
       id="generic-submission-error"
       aria-labelledby="generic-submission-error-heading"
-      className="demo-section border-slate-300"
+      className="demo-section h-full border-slate-300"
     >
       <div className="max-w-2xl">
         <p className="demo-eyebrow text-amber-800">Poor UX demonstration 3</p>
@@ -251,7 +251,7 @@ function GenericSubmissionError() {
         </a>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 @3xl:grid-cols-2">
         <section aria-labelledby="failure-sequence-heading" className="demo-panel">
           <h3 id="failure-sequence-heading" className="text-lg font-bold text-slate-950">
             Reproducible failure
@@ -325,7 +325,7 @@ function GenericSubmissionError() {
             >
               Candidate details
             </h4>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            <div className="mt-4 grid gap-5 @2xl:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="generic-full-name" className="form-label">
                   Full name (required)

@@ -252,7 +252,7 @@ function ImprovedAmbiguousSubmissionState() {
     <section
       id="improved-ambiguous-submission-state"
       aria-labelledby="improved-ambiguous-submission-state-heading"
-      className="demo-section demo-section--improved"
+      className="demo-section h-full demo-section--improved"
     >
       <div className="max-w-2xl">
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 4</p>
@@ -276,7 +276,7 @@ function ImprovedAmbiguousSubmissionState() {
         </a>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 @3xl:grid-cols-2">
         <section aria-labelledby="improved-ambiguous-interaction-heading" className="demo-panel">
           <h3
             id="improved-ambiguous-interaction-heading"
@@ -355,7 +355,7 @@ function ImprovedAmbiguousSubmissionState() {
             >
               Candidate details
             </h4>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            <div className="mt-4 grid gap-5 @2xl:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="improved-ambiguous-full-name" className="form-label">
                   Full name (required)

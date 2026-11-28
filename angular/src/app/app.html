@@ -2,7 +2,7 @@
   id="baseline-application"
   class="min-h-dvh bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 sm:py-14 lg:px-8"
 >
-  <div class="mx-auto w-full max-w-4xl space-y-10">
+  <div class="mx-auto w-full max-w-screen-2xl space-y-10">
     <header class="space-y-4">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
         <p class="text-sm font-semibold tracking-widest text-teal-700 uppercase">Alderbrook Labs</p>
@@ -32,7 +32,7 @@
         </p>
       </div>
 
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <li class="rounded-xl border border-slate-200 bg-slate-50 p-4">
           <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
             Demonstration 1
@@ -164,7 +164,7 @@
     @if (submissionStatus() === 'success') {
       <section
         role="status"
-        class="rounded-2xl border border-green-300 bg-white p-6 shadow-sm sm:p-8"
+        class="max-w-4xl rounded-2xl border border-green-300 bg-white p-6 shadow-sm sm:p-8"
         aria-labelledby="success-heading"
       >
         <div class="flex items-start gap-4">
@@ -197,7 +197,7 @@
       <section
         id="baseline-form"
         aria-labelledby="baseline-form-heading"
-        class="surface-card overflow-hidden"
+        class="surface-card max-w-4xl overflow-hidden"
       >
         <div class="border-b border-slate-200 bg-slate-50 px-6 py-5 sm:px-8">
           <h2 id="baseline-form-heading" class="text-lg font-bold text-slate-950">
@@ -510,17 +510,29 @@
       </section>
     }
 
-    <app-incomplete-required-dropdown />
-    <app-improved-required-dropdown />
-    <app-restrictive-name-validation />
-    <app-improved-name-validation />
-    <app-generic-submission-error />
-    <app-improved-submission-error />
-    <app-ambiguous-submission-state />
-    <app-improved-ambiguous-submission-state />
-    <app-keyboard-inaccessible-control />
-    <app-improved-keyboard-accessible-control />
-    <app-lost-progress />
-    <app-improved-lost-progress />
+    <div class="grid gap-6 lg:grid-cols-2">
+      <app-incomplete-required-dropdown class="h-full" />
+      <app-improved-required-dropdown class="h-full" />
+    </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <app-restrictive-name-validation class="h-full" />
+      <app-improved-name-validation class="h-full" />
+    </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <app-generic-submission-error class="h-full" />
+      <app-improved-submission-error class="h-full" />
+    </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <app-ambiguous-submission-state class="h-full" />
+      <app-improved-ambiguous-submission-state class="h-full" />
+    </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <app-keyboard-inaccessible-control class="h-full" />
+      <app-improved-keyboard-accessible-control class="h-full" />
+    </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <app-lost-progress class="h-full" />
+      <app-improved-lost-progress class="h-full" />
+    </div>
   </div>
 </main>

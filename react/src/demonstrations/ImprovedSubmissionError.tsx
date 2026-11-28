@@ -223,7 +223,7 @@ function ImprovedSubmissionError() {
     <section
       id="improved-submission-error"
       aria-labelledby="improved-submission-error-heading"
-      className="demo-section demo-section--improved"
+      className="demo-section h-full demo-section--improved"
     >
       <div className="max-w-2xl">
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 3</p>
@@ -247,7 +247,7 @@ function ImprovedSubmissionError() {
         </a>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 @3xl:grid-cols-2">
         <section aria-labelledby="improved-failure-sequence-heading" className="demo-panel">
           <h3 id="improved-failure-sequence-heading" className="text-lg font-bold text-slate-950">
             Reproducible failure
@@ -311,7 +311,7 @@ function ImprovedSubmissionError() {
             >
               Candidate details
             </h4>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            <div className="mt-4 grid gap-5 @2xl:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="improved-full-name" className="form-label">
                   Full name (required)

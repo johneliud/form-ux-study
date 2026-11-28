@@ -20,7 +20,7 @@ function ImprovedKeyboardAccessibleControl() {
     <section
       id="improved-keyboard-accessible-control"
       aria-labelledby="improved-keyboard-accessible-control-heading"
-      className="demo-section demo-section--improved"
+      className="demo-section h-full demo-section--improved"
     >
       <div className="max-w-2xl">
         <p className="demo-eyebrow text-emerald-800">Improved UX demonstration 5</p>
@@ -45,7 +45,7 @@ function ImprovedKeyboardAccessibleControl() {
         </a>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid gap-6 @3xl:grid-cols-2">
         <section aria-labelledby="improved-keyboard-path-heading" className="demo-panel">
           <h3 id="improved-keyboard-path-heading" className="text-lg font-bold text-slate-950">
             Keyboard path works
