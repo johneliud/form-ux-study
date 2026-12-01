@@ -1,6 +1,6 @@
 # The Form Worked. The User Still Left.
 
-*A practical engineering investigation into why technically functional forms frustrate users, and how to build better ones with Angular and React.*
+> A practical engineering investigation into why technically functional forms frustrate users, and how to build better ones with Angular and React.
 
 You have probably encountered a form that made you question your entire existence.
 
@@ -32,7 +32,7 @@ The implementations are available in [the form-ux-study repository](https://gith
 
 ---
 
-## So, I built a form
+## I built a form
 
 Complaining about bad forms is easy. I wanted to go a little further than pointing at a frustrating interface.
 
