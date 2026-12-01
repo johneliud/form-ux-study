@@ -134,6 +134,8 @@ Adding an "Other" option without providing a way to explain the answer would onl
 
 The improved version gives the candidate a way to answer accurately.
 
+![GIF showing dropdown implementation](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/vr7s1kxetd3lek9ak2t7.gif)
+
 ### The engineering lesson
 
 A dropdown is useful when the available options represent the user's possible answers.
@@ -189,6 +191,8 @@ The difference is that the validation now focuses on the actual requirement: the
 
 It no longer tries to enforce one particular naming convention.
 
+![GIF showing name validation implementation](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/zmbfh7luite3t11c5mhx.gif)
+
 ### The engineering lesson
 
 Validation should protect the quality of the data we need, not enforce assumptions that are unrelated to the user's task.
@@ -242,6 +246,8 @@ The user does not need to reconstruct their application. They can address the pr
 
 This is a relatively small implementation change, but it fundamentally changes how the application handles failure.
 
+![GIF showing submission error implementation](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/pij8l73pava6cptfszg9.gif)
+
 ### The engineering lesson
 
 We often spend considerable effort designing the happy path. The user fills in the form, clicks Submit, and everything succeeds. However, real applications also need to handle the unhappy paths. A network request can fail. A service can become temporarily unavailable. A request can be rejected.
@@ -289,6 +295,8 @@ The interface communicates three important states:
 The improved implementation also guards against repeated attempts while a submission is already in progress and provides an accessible status announcement so users relying on assistive technology can receive feedback about the submission state.
 
 Now, after clicking Submit, the candidate does not have to guess. They know the request is being processed, and the interface prevents them from initiating another attempt while that process is underway.
+
+![GIF showing submission state implementation](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/5ei8398wl0ndqtgamdbk.gif)
 
 ### The engineering lesson
 
@@ -340,6 +348,8 @@ The improved control includes:
 - Native keyboard interaction and focus behavior.
 
 This means users can reach and operate the control using the keyboard without needing a separate custom interaction model. It also preserves the familiar experience for mouse and touch users.
+
+![GIF showing keyboard accesibility implementation](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/ldnbtjey3du208yyp3vs.gif)
 
 ### The engineering lesson
 
@@ -393,6 +403,8 @@ There is one deliberate limitation: the resume file itself is not saved. Browser
 We also chose `sessionStorage` rather than treating this as permanent storage. The draft is scoped to the current tab session; it is not a promise that the candidate can return days later, switch devices, or recover their application indefinitely.
 
 That distinction matters because persistence should match the experience we are promising.
+
+![GIF showing draft recovery implementation](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/avaflx5hcfkohe5abike.gif)
 
 ### The engineering lesson
 
@@ -520,4 +532,4 @@ The form worked, but let's make sure the next one works for the user, too.
 
 ---
 
-**Explore the implementations:** [github.com/johneliud/form-ux-study](https://github.com/johneliud/form-ux-study)
+**Explore the implementations:** [Form UX Study](https://github.com/johneliud/form-ux-study)
